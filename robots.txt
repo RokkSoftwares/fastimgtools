@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rokksoftwares.github.io/fastimgtools/sitemap.xml
