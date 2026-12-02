@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Free online image compressor, cropper, and JPG to PNG/WebP converter. Fast, secure, and 100% browser-based." />
-  <title>Free Online Image Tool - Compress, Crop & Convert</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+  <meta name="description" content="Free online image compressor, normal & perspective cropper, and JPG to PNG, WebP, or PDF converter. Fast, secure, and 100% browser-based." />
+  <title>Free Online Image Tool - Compress, Crop, Convert & Image to PDF</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -20,15 +19,21 @@
 
   <div class="container">
     <h1>Online Image Tool</h1>
-    <p class="subtitle">Compress, Crop, and convert images to JPG, PNG, or WebP — 100% free and secure.</p>
+    <p class="subtitle">Compress,Crop and convert images to JPG,PNG,WebP and PDF-100% free and secure</p>
 
     <div class="upload-box">
       <input type="file" id="imageInput" accept="image/*" />
     </div>
 
     <div id="editorSection" class="hidden">
+      <!-- Crop Mode Switcher -->
+      <div class="mode-toggle">
+        <button id="normalModeBtn" class="mode-btn active" type="button">Normal Crop</button>
+        <button id="perspectiveModeBtn" class="mode-btn" type="button">Perspective Crop</button>
+      </div>
+
       <div class="preview-wrapper">
-        <img id="imagePreview" alt="Uploaded preview" />
+        <canvas id="cropCanvas"></canvas>
       </div>
 
       <div class="controls">
@@ -38,6 +43,7 @@
             <option value="image/webp">WebP (Smallest Size)</option>
             <option value="image/jpeg">JPG / JPEG</option>
             <option value="image/png">PNG (Lossless)</option>
+            <option value="application/pdf">PDF Document (Image to PDF)</option>
           </select>
         </div>
 
@@ -47,8 +53,8 @@
         </div>
 
         <div class="button-group">
-          <button id="resetCropBtn" class="btn secondary">Reset Crop</button>
-          <button id="processBtn" class="btn primary">Process & Download</button>
+          <button id="resetCropBtn" class="btn secondary" type="button">Reset Crop</button>
+          <button id="processBtn" class="btn primary" type="button">Process & Download</button>
         </div>
       </div>
 
@@ -58,25 +64,25 @@
 
   <!-- AdSense ke liye zaroori Content & FAQs -->
   <section class="info-section">
-    <h2>How to Compress, Crop & Convert Images Online?</h2>
+    <h2>How to Compress, Crop & Convert Images to WebP, JPG, PNG, or PDF?</h2>
     <ol>
-      <li>Click on <strong>Choose File</strong> and select any image from your phone or computer.</li>
-      <li>Drag the corners of the crop box to select the exact area you want to keep.</li>
-      <li>Choose your desired output format: <strong>WebP</strong> for websites, <strong>JPG</strong> for photos, or <strong>PNG</strong> for high quality.</li>
-      <li>Adjust the quality slider to reduce file size, then click <strong>Process & Download</strong>.</li>
+      <li>Click on <strong>Choose File</strong> and select any image or document photo from your phone or computer.</li>
+      <li>Choose <strong>Normal Crop</strong> for standard rectangular cropping, or <strong>Perspective Crop</strong> to straighten tilted documents using the 4 blue corner dots.</li>
+      <li>Select your output format: <strong>WebP</strong>, <strong>JPG</strong>, <strong>PNG</strong>, or <strong>PDF Document</strong>.</li>
+      <li>Adjust the quality slider to control file size, then click <strong>Process & Download</strong>.</li>
     </ol>
 
-    <h2>Why Convert Images to WebP?</h2>
-    <p>WebP is a modern image format developed by Google that provides superior compression for images on the web. Converting JPG or PNG files to WebP can reduce file size by 25% to 35% without losing noticeable quality, helping websites load much faster.</p>
+    <h2>Why Convert Images to WebP or PDF?</h2>
+    <p>WebP reduces image file sizes by 25% to 35% without losing noticeable quality, making websites load faster. Converting scanned photos or documents to PDF makes them easy to print, share, and submit on official portals.</p>
 
     <h2>Frequently Asked Questions (FAQs)</h2>
     <div class="faq-item">
       <h3>Are my uploaded photos safe?</h3>
-      <p>Yes, 100%. All image cropping, compression, and conversion happens directly inside your web browser. Your images are never uploaded to any external server.</p>
+      <p>Yes, 100%. All cropping, compression, and PDF conversion happens directly inside your web browser. Your files are never uploaded to any external server.</p>
     </div>
     <div class="faq-item">
       <h3>Is this tool completely free to use?</h3>
-      <p>Yes, you can compress and convert unlimited images for free without any watermarks or sign-up required.</p>
+      <p>Yes, you can compress, crop, and convert unlimited images to JPG, PNG, WebP, or PDF for free without watermarks or sign-up.</p>
     </div>
   </section>
 
@@ -90,7 +96,8 @@
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+  <!-- jsPDF library Image to PDF ke liye -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
