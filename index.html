@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free online image compressor, cropper, and JPG to PNG/WebP converter. Fast, secure, and 100% browser-based." />
+  <title>Free Online Image Tool - Compress, Crop & Convert</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">FastImgTools</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Online Image Tool</h1>
+    <p class="subtitle">Compress, Crop, and convert images to JPG, PNG, or WebP — 100% free and secure.</p>
+
+    <div class="upload-box">
+      <input type="file" id="imageInput" accept="image/*" />
+    </div>
+
+    <div id="editorSection" class="hidden">
+      <div class="preview-wrapper">
+        <img id="imagePreview" alt="Uploaded preview" />
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="formatSelect">Output Format:</label>
+          <select id="formatSelect">
+            <option value="image/webp">WebP (Smallest Size)</option>
+            <option value="image/jpeg">JPG / JPEG</option>
+            <option value="image/png">PNG (Lossless)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="qualityRange">Quality / Compression: <span id="qualityValue">80</span>%</label>
+          <input type="range" id="qualityRange" min="10" max="100" value="80" />
+        </div>
+
+        <div class="button-group">
+          <button id="resetCropBtn" class="btn secondary">Reset Crop</button>
+          <button id="processBtn" class="btn primary">Process & Download</button>
+        </div>
+      </div>
+
+      <p id="statusText" class="status"></p>
+    </div>
+  </div>
+
+  <!-- AdSense ke liye zaroori Content & FAQs -->
+  <section class="info-section">
+    <h2>How to Compress, Crop & Convert Images Online?</h2>
+    <ol>
+      <li>Click on <strong>Choose File</strong> and select any image from your phone or computer.</li>
+      <li>Drag the corners of the crop box to select the exact area you want to keep.</li>
+      <li>Choose your desired output format: <strong>WebP</strong> for websites, <strong>JPG</strong> for photos, or <strong>PNG</strong> for high quality.</li>
+      <li>Adjust the quality slider to reduce file size, then click <strong>Process & Download</strong>.</li>
+    </ol>
+
+    <h2>Why Convert Images to WebP?</h2>
+    <p>WebP is a modern image format developed by Google that provides superior compression for images on the web. Converting JPG or PNG files to WebP can reduce file size by 25% to 35% without losing noticeable quality, helping websites load much faster.</p>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <h3>Are my uploaded photos safe?</h3>
+      <p>Yes, 100%. All image cropping, compression, and conversion happens directly inside your web browser. Your images are never uploaded to any external server.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is this tool completely free to use?</h3>
+      <p>Yes, you can compress and convert unlimited images for free without any watermarks or sign-up required.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 FastImgTools. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Conditions</a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
