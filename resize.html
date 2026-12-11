@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Resizer Online - Resize Photo in Pixel, CM, MM & Inches | FastImgTools</title>
+  <meta name="description" content="Free online image resizer to resize photos in pixels, cm, mm, and inches. Includes presets for SSC (3.5x4.5cm), UPSC, PAN card, and signature. 100% browser-based." />
+  <link rel="canonical" href="https://fastimgtools.in/resize.html" />
+  <meta property="og:site_name" content="FastImgTools" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: #f4f6f9; color: #222; line-height: 1.5; }
+
+    /* Navbar */
+    header { background: #0b3c7d; color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1240px; margin: auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo span { background: #fff; color: #0b3c7d; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 16px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a { color: #e6eef8; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover, nav a.active { color: #fff; text-decoration: underline; }
+
+    /* Main Layout */
+    .main-wrap { max-width: 1240px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 290px; gap: 22px; }
+    @media (max-width: 920px) { .main-wrap { grid-template-columns: 1fr; } }
+
+    .content-box { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 22px; }
+    .breadcrumb { font-size: 13px; color: #64748b; margin-bottom: 10px; }
+    .breadcrumb a { color: #0b3c7d; text-decoration: none; }
+    h1 { font-size: 23px; color: #111; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #555; margin-bottom: 18px; }
+
+    /* Upload Area */
+    .upload-area { border: 2px dashed #93b0d6; background: #f8fbff; border-radius: 8px; padding: 32px 16px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .upload-area:hover, .upload-area.dragover { border-color: #0b3c7d; background: #eef5ff; }
+    .upload-btn { display: inline-block; background: #0b3c7d; color: #fff; padding: 11px 24px; border-radius: 6px; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .upload-hint { font-size: 13px; color: #64748b; }
+    #fileInput { display: none; }
+
+    /* Workspace */
+    .workspace { display: none; margin-top: 20px; }
+    .control-card { background: #f8fafd; border: 1px solid #dce3ec; border-radius: 7px; padding: 16px; margin-bottom: 18px; }
+
+    .preset-label { font-size: 13px; font-weight: 700; color: #0b3c7d; margin-bottom: 8px; display: block; }
+    .preset-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; }
+    .pill { padding: 5px 11px; font-size: 12.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 20px; cursor: pointer; color: #334155; font-weight: 500; }
+    .pill:hover, .pill.active { background: #0b3c7d; color: #fff; border-color: #0b3c7d; }
+
+    .grid-inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .grid-inputs { grid-template-columns: repeat(2, 1fr); } }
+    .field-group label { display: block; font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 4px; }
+    .field-group input, .field-group select { width: 100%; padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 14.5px; font-weight: 600; background: #fff; }
+
+    .options-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 14px; font-size: 13.5px; color: #334155; }
+    .options-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 500; }
+    .options-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: #0b3c7d; }
+
+    .extra-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+    .extra-row label { font-size: 13.5px; font-weight: 600; color: #1e293b; }
+    .extra-row input[type="number"] { width: 105px; padding: 7px 9px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 14px; }
+    .extra-row select { padding: 7px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 14px; background: #fff; }
+
+    .action-btn { background: #0b3c7d; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .action-btn:hover { background: #082d5e; }
+    .status-msg { font-size: 13.5px; color: #0b3c7d; font-weight: 600; margin-top: 10px; }
+
+    /* Comparison Grid */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    @media (max-width: 640px) { .compare-grid { grid-template-columns: 1fr; } }
+    .img-box { border: 1px solid #dce3ec; border-radius: 7px; padding: 12px; background: #fff; text-align: center; }
+    .img-box h4 { font-size: 14px; color: #475569; margin-bottom: 8px; }
+    .img-box img { max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 4px; background: #f1f5f9; border: 1px solid #e2e8f0; }
+    .meta-info { margin-top: 8px; font-size: 13px; color: #334155; }
+    .badge-info { display: inline-block; margin-top: 6px; padding: 3px 10px; background: #e0f2fe; color: #075985; font-weight: 700; font-size: 12.5px; border-radius: 12px; }
+
+    .download-bar { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+    .download-btn { background: #15803d; color: #fff; text-decoration: none; padding: 12px 26px; border-radius: 6px; font-size: 15px; font-weight: 700; display: inline-block; }
+    .download-btn:hover { background: #166534; }
+    .reset-btn { background: #e2e8f0; color: #1e293b; border: none; padding: 12px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+    /* SEO & Guide Section */
+    .seo-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e5ebf2; font-size: 14px; color: #334155; }
+    .seo-section h2 { font-size: 17px; color: #111; margin: 14px 0 8px; }
+    .seo-section ol { margin-left: 20px; margin-bottom: 12px; }
+    .seo-section li { margin-bottom: 6px; }
+    .faq-item { background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+    .faq-item strong { display: block; color: #0b3c7d; margin-bottom: 4px; }
+
+    /* Sidebar */
+    .sidebar-card { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .sidebar-card h3 { font-size: 15px; color: #0b3c7d; margin-bottom: 10px; border-bottom: 1px solid #e5ebf2; padding-bottom: 6px; }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li { margin-bottom: 7px; }
+    .sidebar-list a { text-decoration: none; color: #334155; font-size: 13.5px; display: block; padding: 5px 8px; border-radius: 4px; background: #f8fafd; }
+    .sidebar-list a:hover { background: #e8f0fe; color: #0b3c7d; font-weight: 600; }
+
+    /* Footer */
+    footer { background: #0b3c7d; color: #e2e8f0; margin-top: 36px; padding: 28px 16px 18px; }
+    .footer-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    footer h4 { color: #fff; font-size: 15px; margin-bottom: 10px; }
+    footer p, footer a { font-size: 13px; color: #cbd5e1; text-decoration: none; line-height: 1.7; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    footer ul { list-style: none; }
+    .copyright { max-width: 1240px; margin: 20px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); text-align: center; font-size: 12.5px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span>FIT</span> FastImgTools</a>
+    <nav>
+      <a href="compress.html">Compress Image</a>
+      <a href="resize.html" class="active">Resize Pixel</a>
+      <a href="passport.html">Passport Photo</a>
+      <a href="crop.html">Crop & Scan</a>
+      <a href="convert.html">Convert</a>
+      <a href="edit.html">Edit</a>
+      <a href="pdf.html">PDF Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="main-wrap">
+  <main class="content-box">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Image Resizer</div>
+    <h1 id="pageTitle">Resize Image Online (Pixel, CM, MM & Inches)</h1>
+    <p class="subtitle" id="pageSubtitle">Change image width and height accurately in pixels, centimeters, millimeters, or inches for online forms and social media.</p>
+
+    <!-- Upload Box -->
+    <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-btn">+ Select Image to Resize</div>
+      <p class="upload-hint">or drag & drop your JPG, PNG, or WebP photo here (100% browser-based & private)</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" />
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace" id="workspace">
+      <div class="control-card">
+        <span class="preset-label">Quick Official Form & Exam Size Presets:</span>
+        <div class="preset-pills" id="presetPills">
+          <span class="pill" data-preset="ssc" onclick="applyPreset('ssc', this)">SSC Photo (3.5×4.5 cm)</span>
+          <span class="pill" data-preset="sign" onclick="applyPreset('sign', this)">SSC Sign (4.0×2.0 cm)</span>
+          <span class="pill" data-preset="sign50x20" onclick="applyPreset('sign50x20', this)">Sign (50×20 mm)</span>
+          <span class="pill" data-preset="pan" onclick="applyPreset('pan', this)">PAN Photo (213×213 px)</span>
+          <span class="pill" data-preset="pansign" onclick="applyPreset('pansign', this)">PAN Sign (400×200 px)</span>
+          <span class="pill" data-preset="upsc" onclick="applyPreset('upsc', this)">UPSC Photo (500×500 px)</span>
+          <span class="pill" data-preset="2x2inch" onclick="applyPreset('2x2inch', this)">2×2 Inch (600×600 px)</span>
+          <span class="pill" data-preset="600x600" onclick="applyPreset('600x600', this)">600×600 Pixels</span>
+        </div>
+
+        <div class="grid-inputs">
+          <div class="field-group">
+            <label for="widthInput">Width</label>
+            <input type="number" id="widthInput" step="any" min="1" oninput="onWidthChange()" />
+          </div>
+          <div class="field-group">
+            <label for="heightInput">Height</label>
+            <input type="number" id="heightInput" step="any" min="1" oninput="onHeightChange()" />
+          </div>
+          <div class="field-group">
+            <label for="unitSelect">Unit</label>
+            <select id="unitSelect" onchange="onUnitChange()">
+              <option value="px">Pixels (px)</option>
+              <option value="cm">Centimeters (cm)</option>
+              <option value="mm">Millimeters (mm)</option>
+              <option value="in">Inches (in)</option>
+              <option value="pct">Percentage (%)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="dpiInput">DPI (For cm/mm/in)</label>
+            <select id="dpiInput" onchange="renderResized()">
+              <option value="300" selected>300 DPI (Print / Forms)</option>
+              <option value="200">200 DPI (PAN / Standard)</option>
+              <option value="96">96 DPI (Screen)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="options-row">
+          <label><input type="checkbox" id="lockRatio" checked onchange="onLockToggle()" /> Lock Aspect Ratio (Prevent Stretching)</label>
+        </div>
+
+        <div class="extra-row">
+          <label for="maxKbInput">Max File Size (Optional KB):</label>
+          <input type="number" id="maxKbInput" placeholder="e.g. 50" min="5" max="5000" />
+          <select id="formatSelect">
+            <option value="image/jpeg">JPG / JPEG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+          <button class="action-btn" onclick="renderResized()">Resize Image</button>
+        </div>
+
+        <div class="status-msg" id="statusMsg"></div>
+      </div>
+
+      <!-- Preview Comparison -->
+      <div class="compare-grid">
+        <div class="img-box">
+          <h4>Original Image</h4>
+          <img id="origPreview" alt="Original image" />
+          <div class="meta-info" id="origMeta">-</div>
+        </div>
+        <div class="img-box">
+          <h4>Resized Output</h4>
+          <img id="resPreview" alt="Resized image" />
+          <div class="meta-info" id="resMeta">-</div>
+          <div class="badge-info" id="dimBadge" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="download-bar">
+        <a id="downloadLink" class="download-btn" download="fastimgtools-resized.jpg">Download Resized Image</a>
+        <button class="reset-btn" onclick="document.getElementById('fileInput').click()">Upload Another Image</button>
+      </div>
+    </div>
+
+    <!-- SEO Guide & FAQs -->
+    <div class="seo-section">
+      <h2>How to Resize an Image in Pixels, CM, MM, or Inches?</h2>
+      <ol>
+        <li>Click <strong>Select Image to Resize</strong> and pick the photo or signature from your device.</li>
+        <li>Choose a quick exam preset (such as <strong>SSC 3.5×4.5 cm</strong> or <strong>PAN Card 213×213 px</strong>) or select your preferred unit (<strong>Pixels, CM, MM, Inches</strong>) and type the Width and Height.</li>
+        <li>Optionally enter a <strong>Max File Size in KB</strong> (like 20 KB or 50 KB) if the portal has a file size limit.</li>
+        <li>Click <strong>Resize Image</strong> and download your ready-to-upload photo.</li>
+      </ol>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <strong>How do I resize a photo to 3.5cm × 4.5cm for SSC and government forms?</strong>
+        Upload your photo, click the <strong>SSC Photo (3.5×4.5 cm)</strong> preset button, optionally set Max File Size to <strong>50</strong> KB, and download the output JPEG. At 300 DPI, 3.5cm × 4.5cm converts cleanly to 413 × 531 pixels.
+      </div>
+      <div class="faq-item">
+        <strong>What is the difference between locking and unlocking aspect ratio?</strong>
+        When <strong>Lock Aspect Ratio</strong> is checked, changing the width automatically adjusts the height so your photo does not look stretched. When applying fixed form dimensions (like 3.5×4.5 cm or 213×213 px), aspect ratio is automatically unlocked to match the exact required box size.
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="sidebar-card">
+      <h3>Official Exam Resizers</h3>
+      <ul class="sidebar-list">
+        <li><a href="resize.html?preset=ssc">SSC Photo Resize (3.5×4.5 cm)</a></li>
+        <li><a href="resize.html?preset=sign50x20">Signature 50mm × 20mm</a></li>
+        <li><a href="resize.html?preset=pan">PAN Card Photo (213×213 px)</a></li>
+        <li><a href="resize.html?preset=upsc">UPSC Photo Resizer</a></li>
+        <li><a href="resize.html?preset=2x2inch">2 × 2 Inch Photo Resize</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>Resize by Unit</h3>
+      <ul class="sidebar-list">
+        <li><a href="resize.html?unit=px">Resize Image in Pixels</a></li>
+        <li><a href="resize.html?unit=cm">Resize Image in Centimeters</a></li>
+        <li><a href="resize.html?unit=mm">Resize Image in Millimeters</a></li>
+        <li><a href="resize.html?unit=in">Resize Image in Inches</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>FastImgTools</h4>
+      <p>Free, fast, and private online image tools. All processing happens locally inside your browser without uploading files to any server.</p>
+    </div>
+    <div>
+      <h4>Top Tools</h4>
+      <ul>
+        <li><a href="compress.html">Image Compressor</a></li>
+        <li><a href="resize.html">Image Resizer</a></li>
+        <li><a href="passport.html">Passport Photo Maker</a></li>
+        <li><a href="pdf.html">Image to PDF</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Exam Presets</h4>
+      <ul>
+        <li><a href="resize.html?preset=ssc">SSC Photo & Signature</a></li>
+        <li><a href="resize.html?preset=upsc">UPSC Photo Resize</a></li>
+        <li><a href="resize.html?preset=pan">PAN Card Resize</a></li>
+        <li><a href="compress.html?kb=20">20KB Signature Maker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 FastImgTools.in — All Rights Reserved.</div>
+</footer>
+
+<script>
+  let loadedImg = null;
+  let origFile = null;
+  let origUrl = null;
+  let outUrl = null;
+  let aspectRatio = 1;
+  let hasPresetApplied = false;
+
+  const PRESETS = {
+    ssc:       { title: 'SSC Photo Resizer (3.5cm × 4.5cm)', w: 3.5, h: 4.5, unit: 'cm', dpi: '300', kb: 50 },
+    sign:      { title: 'Signature Resizer (4.0cm × 2.0cm)', w: 4.0, h: 2.0, unit: 'cm', dpi: '300', kb: 20 },
+    sign50x20: { title: 'Resize Signature to 50mm × 20mm',   w: 50,  h: 20,  unit: 'mm', dpi: '300', kb: 20 },
+    pan:       { title: 'PAN Card Photo Resizer (213×213 px)', w: 213, h: 213, unit: 'px', dpi: '300', kb: 50 },
+    pansign:   { title: 'PAN Card Signature Resizer (400×200 px)', w: 400, h: 200, unit: 'px', dpi: '300', kb: 50 },
+    upsc:      { title: 'UPSC Photo Resizer (500×500 px)',   w: 500, h: 500, unit: 'px', dpi: '300', kb: 100 },
+    psc:       { title: 'State PSC Photo Resizer (3.5×4.5 cm)', w: 3.5, h: 4.5, unit: 'cm', dpi: '200', kb: 50 },
+    '2x2inch': { title: 'Resize Image to 2 × 2 Inches',      w: 2,   h: 2,   unit: 'in', dpi: '300', kb: '' },
+    '600x600': { title: 'Resize Image to 600 × 600 Pixels',  w: 600, h: 600, unit: 'px', dpi: '300', kb: '' }
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const presetKey = params.get('preset');
+    const unitParam = params.get('unit');
+
+    if (presetKey && PRESETS[presetKey]) {
+      const pill = document.querySelector(`.pill[data-preset="${presetKey}"]`);
+      applyPreset(presetKey, pill);
+    } else if (unitParam && ['px', 'cm', 'mm', 'in', 'pct'].includes(unitParam)) {
+      document.getElementById('unitSelect').value = unitParam;
+      const unitNames = { px: 'Pixels', cm: 'Centimeters (CM)', mm: 'Millimeters (MM)', in: 'Inches', pct: 'Percentage' };
+      document.getElementById('pageTitle').textContent = `Resize Image in ${unitNames[unitParam]} Online`;
+      document.title = `Resize Image in ${unitNames[unitParam]} Online | FastImgTools`;
+    }
+  });
+
+  function applyPreset(key, el) {
+    const p = PRESETS[key];
+    if (!p) return;
+    hasPresetApplied = true;
+
+    document.getElementById('pageTitle').textContent = p.title;
+    document.title = `${p.title} | FastImgTools`;
+    document.getElementById('unitSelect').value = p.unit;
+    document.getElementById('dpiInput').value = p.dpi;
+    document.getElementById('widthInput').value = p.w;
+    document.getElementById('heightInput').value = p.h;
+    document.getElementById('lockRatio').checked = false;
+    if (p.kb !== '') document.getElementById('maxKbInput').value = p.kb;
+
+    document.querySelectorAll('#presetPills .pill').forEach(btn => btn.classList.remove('active'));
+    if (el) el.classList.add('active');
+
+    if (loadedImg) renderResized();
+  }
+
+  // Drag & Drop
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    const kb = bytes / 1024;
+    return kb < 1024 ? kb.toFixed(1) + ' KB' : (kb / 1024).toFixed(2) + ' MB';
+  }
+
+  function pxToUnit(px, unit, dpi, origPx) {
+    if (unit === 'px') return Math.round(px);
+    if (unit === 'cm') return +((px * 2.54) / dpi).toFixed(2);
+    if (unit === 'mm') return +((px * 25.4) / dpi).toFixed(1);
+    if (unit === 'in') return +(px / dpi).toFixed(2);
+    if (unit === 'pct') return Math.round((px / origPx) * 100);
+    return Math.round(px);
+  }
+
+  function unitToPx(val, unit, dpi, origPx) {
+    if (unit === 'px') return Math.max(1, Math.round(val));
+    if (unit === 'cm') return Math.max(1, Math.round((val * dpi) / 2.54));
+    if (unit === 'mm') return Math.max(1, Math.round((val * dpi) / 25.4));
+    if (unit === 'in') return Math.max(1, Math.round(val * dpi));
+    if (unit === 'pct') return Math.max(1, Math.round((val / 100) * origPx));
+    return Math.max(1, Math.round(val));
+  }
+
+  function handleFile(file) {
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image file (JPG, PNG, or WebP).');
+      return;
+    }
+    origFile = file;
+    if (origUrl) URL.revokeObjectURL(origUrl);
+    origUrl = URL.createObjectURL(file);
+
+    const img = new Image();
+    img.onload = () => {
+      loadedImg = img;
+      aspectRatio = img.naturalWidth / img.naturalHeight;
+
+      document.getElementById('origPreview').src = origUrl;
+      document.getElementById('origMeta').textContent = `${img.naturalWidth} × ${img.naturalHeight} px | ${formatBytes(file.size)}`;
+      document.getElementById('workspace').style.display = 'block';
+
+      if (!hasPresetApplied) {
+        const unit = document.getElementById('unitSelect').value;
+        const dpi = parseInt(document.getElementById('dpiInput').value, 10);
+        document.getElementById('widthInput').value = pxToUnit(img.naturalWidth, unit, dpi, img.naturalWidth);
+        document.getElementById('heightInput').value = pxToUnit(img.naturalHeight, unit, dpi, img.naturalHeight);
+      }
+
+      renderResized();
+    };
+    img.src = origUrl;
+  }
+
+  function onWidthChange() {
+    if (!loadedImg || !document.getElementById('lockRatio').checked) return;
+    const unit = document.getElementById('unitSelect').value;
+    const w = parseFloat(document.getElementById('widthInput').value);
+    if (!w || w <= 0) return;
+
+    if (unit === 'pct') {
+      document.getElementById('heightInput').value = w;
+    } else {
+      const h = w / aspectRatio;
+      document.getElementById('heightInput').value = unit === 'px' ? Math.round(h) : +h.toFixed(2);
+    }
+  }
+
+  function onHeightChange() {
+    if (!loadedImg || !document.getElementById('lockRatio').checked) return;
+    const unit = document.getElementById('unitSelect').value;
+    const h = parseFloat(document.getElementById('heightInput').value);
+    if (!h || h <= 0) return;
+
+    if (unit === 'pct') {
+      document.getElementById('widthInput').value = h;
+    } else {
+      const w = h * aspectRatio;
+      document.getElementById('widthInput').value = unit === 'px' ? Math.round(w) : +w.toFixed(2);
+    }
+  }
+
+  function onLockToggle() {
+    if (document.getElementById('lockRatio').checked) onWidthChange();
+  }
+
+  function onUnitChange() {
+    if (!loadedImg) return;
+    const unit = document.getElementById('unitSelect').value;
+    const dpi = parseInt(document.getElementById('dpiInput').value, 10);
+    document.getElementById('widthInput').value = pxToUnit(loadedImg.naturalWidth, unit, dpi, loadedImg.naturalWidth);
+    document.getElementById('heightInput').value = pxToUnit(loadedImg.naturalHeight, unit, dpi, loadedImg.naturalHeight);
+  }
+
+  function canvasToBlobAsync(canvas, mime, quality) {
+    return new Promise(resolve => canvas.toBlob(blob => resolve(blob), mime, quality));
+  }
+
+  async function renderResized() {
+    if (!loadedImg) return;
+    const statusEl = document.getElementById('statusMsg');
+    statusEl.textContent = 'Resizing...';
+
+    const unit = document.getElementById('unitSelect').value;
+    const dpi = parseInt(document.getElementById('dpiInput').value, 10);
+    const rawW = parseFloat(document.getElementById('widthInput').value) || 300;
+    const rawH = parseFloat(document.getElementById('heightInput').value) || 300;
+
+    const targetW = Math.min(8000, unitToPx(rawW, unit, dpi, loadedImg.naturalWidth));
+    const targetH = Math.min(8000, unitToPx(rawH, unit, dpi, loadedImg.naturalHeight));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    const mime = document.getElementById('formatSelect').value;
+    if (mime === 'image/jpeg') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, targetW, targetH);
+    }
+    ctx.drawImage(loadedImg, 0, 0, targetW, targetH);
+
+    const maxKb = parseFloat(document.getElementById('maxKbInput').value);
+    let finalBlob = null;
+
+    if (maxKb && maxKb >= 5 && mime !== 'image/png') {
+      const targetBytes = maxKb * 1024;
+      let minQ = 0.05, maxQ = 0.98, bestBlob = null;
+      for (let i = 0; i < 8; i++) {
+        const midQ = (minQ + maxQ) / 2;
+        const blob = await canvasToBlobAsync(canvas, mime, midQ);
+        if (blob.size <= targetBytes) {
+          bestBlob = blob;
+          minQ = midQ;
+        } else {
+          maxQ = midQ;
+        }
+      }
+      finalBlob = bestBlob || await canvasToBlobAsync(canvas, mime, 0.05);
+    } else {
+      finalBlob = await canvasToBlobAsync(canvas, mime, 0.92);
+    }
+
+    if (outUrl) URL.revokeObjectURL(outUrl);
+    outUrl = URL.createObjectURL(finalBlob);
+
+    const ext = mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
+    const baseName = origFile.name.replace(/\.[^/.]+$/, '');
+    const dlLink = document.getElementById('downloadLink');
+    dlLink.href = outUrl;
+    dlLink.download = `${baseName}-${targetW}x${targetH}.${ext}`;
+
+    document.getElementById('resPreview').src = outUrl;
+    document.getElementById('resMeta').textContent = `${targetW} × ${targetH} px | ${formatBytes(finalBlob.size)}`;
+
+    const badge = document.getElementById('dimBadge');
+    badge.textContent = `Output: ${targetW} × ${targetH} px (${dpi} DPI)`;
+    badge.style.display = 'inline-block';
+
+    statusEl.textContent = `Resized to ${targetW} × ${targetH} px (${formatBytes(finalBlob.size)}).`;
+  }
+</script>
+
+</body>
+</html>
