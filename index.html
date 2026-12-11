@@ -4,101 +4,313 @@
   <meta name="google-site-verification" content="th9MJd7n8n96sOkPFi64hAiWWmz6rBziq3wjdsbLbqY" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Free online image compressor, normal & perspective cropper, and JPG to PNG, WebP, or PDF converter. Fast, secure, and 100% browser-based." />
-  <title>Free Online Image Tool - Compress, Crop, Convert & Image to PDF</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>FastImgTools - Compress, Resize, Passport Photo, Crop & PDF Tools Online</title>
+  <meta name="description" content="Free online image tools to compress photo in KB, resize image in pixels or cm, make passport size photo, add name & date, perspective crop, convert formats, and create PDF." />
+  <link rel="canonical" href="https://fastimgtools.in/" />
+  <meta property="og:site_name" content="FastImgTools" />
+
+  <!-- Yahan apna Google Search Console verification meta tag paste karein -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "FastImgTools",
+    "url": "https://fastimgtools.in/"
+  }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: #f4f6f9; color: #222; line-height: 1.5; }
+
+    /* Top Dark Blue Navbar */
+    header { background: #0b3c7d; color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1240px; margin: auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo span { background: #fff; color: #0b3c7d; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 16px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a { color: #e6eef8; text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s; }
+    nav a:hover { color: #fff; text-decoration: underline; }
+
+    /* Main Layout */
+    .main-wrap { max-width: 1240px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 290px; gap: 22px; }
+    @media (max-width: 920px) { .main-wrap { grid-template-columns: 1fr; } }
+
+    .content-box { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 20px; }
+    h1 { font-size: 22px; color: #111; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #555; margin-bottom: 16px; }
+
+    /* Search Bar */
+    .search-box { position: relative; margin-bottom: 22px; }
+    .search-box input { width: 100%; padding: 12px 16px; font-size: 15px; border: 1.5px solid #b8c6d8; border-radius: 6px; outline: none; background: #f9fbfd; }
+    .search-box input:focus { border-color: #0b3c7d; background: #fff; }
+
+    /* Category & 4-Column Button Grid */
+    .category-block { margin-bottom: 26px; }
+    .category-title { font-size: 16px; font-weight: 700; color: #0b3c7d; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #e5ebf2; }
+    .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 768px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 420px) { .tools-grid { grid-template-columns: 1fr; } }
+
+    .tool-btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 8px 10px; background: #f8fafd; border: 1px solid #c5d2e3; border-radius: 5px; color: #1e293b; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.15s ease; }
+    .tool-btn:hover { background: #0b3c7d; color: #fff; border-color: #0b3c7d; transform: translateY(-1px); }
+
+    /* Sidebar */
+    .sidebar-card { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .sidebar-card h3 { font-size: 15px; color: #0b3c7d; margin-bottom: 10px; border-bottom: 1px solid #e5ebf2; padding-bottom: 6px; }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li { margin-bottom: 8px; }
+    .sidebar-list a { text-decoration: none; color: #334155; font-size: 13.5px; display: block; padding: 5px 8px; border-radius: 4px; background: #f8fafd; }
+    .sidebar-list a:hover { background: #e8f0fe; color: #0b3c7d; font-weight: 600; }
+
+    /* SEO Info Section */
+    .seo-section { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e5ebf2; font-size: 14px; color: #444; }
+    .seo-section h2 { font-size: 17px; color: #111; margin-bottom: 8px; }
+    .seo-section p { margin-bottom: 10px; }
+
+    /* Footer */
+    footer { background: #0b3c7d; color: #e2e8f0; margin-top: 36px; padding: 28px 16px 18px; }
+    .footer-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    footer h4 { color: #fff; font-size: 15px; margin-bottom: 10px; }
+    footer p, footer a { font-size: 13px; color: #cbd5e1; text-decoration: none; line-height: 1.7; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    footer ul { list-style: none; }
+    .copyright { max-width: 1240px; margin: 20px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); text-align: center; font-size: 12.5px; color: #cbd5e1; }
+    .no-results { display: none; text-align: center; padding: 24px; color: #64748b; font-size: 15px; }
+  </style>
 </head>
 <body>
-  <nav class="navbar">
-    <a href="index.html" class="logo">FastImgTools</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span>FIT</span> FastImgTools</a>
+    <nav>
+      <a href="compress.html">Compress Image</a>
+      <a href="resize.html">Resize Pixel</a>
+      <a href="passport.html">Passport Photo</a>
+      <a href="crop.html">Crop & Scan</a>
+      <a href="convert.html">Convert</a>
+      <a href="edit.html">Edit</a>
+      <a href="pdf.html">PDF Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="main-wrap">
+  <main class="content-box">
+    <h1>Compress, Resize, Crop & Convert Pictures Online</h1>
+    <p class="subtitle">100% Free & Private Browser-Based Image & PDF Tools — Your photos never leave your device.</p>
+
+    <div class="search-box">
+      <input type="text" id="toolSearch" placeholder="Search tool (e.g., 20KB, Passport, SSC, PDF, Resize, Crop, WebP)..." onkeyup="filterTools()" />
     </div>
-  </nav>
 
-  <div class="container">
-    <h1>Online Image Tool</h1>
-    <p class="subtitle">Compress,Crop and convert images to JPG,PNG,WebP and PDF-100% free and secure</p>
+    <div id="noResults" class="no-results">No matching tool found. Try searching "Compress", "Resize", "Passport", or "PDF".</div>
 
-    <div class="upload-box">
-      <input type="file" id="imageInput" accept="image/*" />
+    <!-- Category 1 -->
+    <section class="category-block">
+      <div class="category-title">Most Used Tools</div>
+      <div class="tools-grid">
+        <a href="passport.html" class="tool-btn">Passport Photo Maker</a>
+        <a href="compress.html" class="tool-btn">Reduce Image Size in KB</a>
+        <a href="resize.html" class="tool-btn">Resize Image Pixel</a>
+        <a href="crop.html?mode=perspective" class="tool-btn">Perspective Document Scan</a>
+        <a href="pdf.html" class="tool-btn">Images to PDF</a>
+        <a href="passport.html?mode=namedate" class="tool-btn">Add Name & DOB on Photo</a>
+        <a href="resize.html?preset=sign" class="tool-btn">Resize Signature</a>
+        <a href="resize.html?preset=ssc" class="tool-btn">Resize Image (3.5cm x 4.5cm)</a>
+      </div>
+    </section>
+
+    <!-- Category 2 -->
+    <section class="category-block">
+      <div class="category-title">Exact Target Sizes (KB & MB)</div>
+      <div class="tools-grid">
+        <a href="compress.html?kb=5" class="tool-btn">Compress to 5KB</a>
+        <a href="compress.html?kb=10" class="tool-btn">JPEG to 10KB</a>
+        <a href="compress.html?kb=15" class="tool-btn">Compress to 15KB</a>
+        <a href="compress.html?kb=20" class="tool-btn">Compress to 20KB</a>
+        <a href="compress.html?kb=30" class="tool-btn">JPEG to 30KB</a>
+        <a href="compress.html?kb=40" class="tool-btn">JPEG to 40KB</a>
+        <a href="compress.html?kb=50" class="tool-btn">Compress to 50KB</a>
+        <a href="compress.html?kb=100" class="tool-btn">Compress to 100KB</a>
+        <a href="compress.html?kb=200" class="tool-btn">Compress to 200KB</a>
+        <a href="compress.html?kb=300" class="tool-btn">JPEG to 300KB</a>
+        <a href="compress.html?kb=500" class="tool-btn">JPEG to 500KB</a>
+        <a href="compress.html?kb=1024" class="tool-btn">Compress to 1MB</a>
+      </div>
+    </section>
+
+    <!-- Category 3 -->
+    <section class="category-block">
+      <div class="category-title">Passport & Official Exam Photo Sizes</div>
+      <div class="tools-grid">
+        <a href="passport.html?sheet=a4" class="tool-btn">A4 Size Photo Sheet</a>
+        <a href="resize.html?preset=ssc" class="tool-btn">SSC Photo Resize</a>
+        <a href="resize.html?preset=pan" class="tool-btn">PAN Card Photo & Sign</a>
+        <a href="resize.html?preset=upsc" class="tool-btn">UPSC Photo Resize</a>
+        <a href="resize.html?preset=psc" class="tool-btn">State PSC Photo</a>
+        <a href="resize.html?preset=sign50x20" class="tool-btn">Signature 50mm x 20mm</a>
+        <a href="resize.html?preset=2x2inch" class="tool-btn">2 x 2 Inch Photo</a>
+        <a href="resize.html?preset=600x600" class="tool-btn">600 x 600 Pixels</a>
+      </div>
+    </section>
+
+    <!-- Category 4 -->
+    <section class="category-block">
+      <div class="category-title">Basic Editing & Document Effects</div>
+      <div class="tools-grid">
+        <a href="crop.html" class="tool-btn">Crop Image (Free & Ratio)</a>
+        <a href="edit.html?tool=rotate" class="tool-btn">Rotate Image</a>
+        <a href="edit.html?tool=flip" class="tool-btn">Flip Image</a>
+        <a href="edit.html?tool=bw" class="tool-btn">B&W Document Enhancer</a>
+        <a href="edit.html?tool=grayscale" class="tool-btn">Grayscale Image</a>
+        <a href="edit.html?tool=circle" class="tool-btn">Circle Crop</a>
+        <a href="edit.html?tool=round" class="tool-btn">Round Corners</a>
+        <a href="edit.html?tool=border" class="tool-btn">Add White Border to Image</a>
+        <a href="edit.html?tool=text" class="tool-btn">Add Text / Watermark</a>
+        <a href="edit.html?tool=blur" class="tool-btn">Blur Image</a>
+        <a href="edit.html?tool=pixelate" class="tool-btn">Pixelate Image</a>
+        <a href="edit.html?tool=contrast" class="tool-btn">Brightness & Contrast</a>
+      </div>
+    </section>
+
+    <!-- Category 5 -->
+    <section class="category-block">
+      <div class="category-title">General Resizing</div>
+      <div class="tools-grid">
+        <a href="resize.html?unit=px" class="tool-btn">Resize Image by Pixel</a>
+        <a href="resize.html?unit=cm" class="tool-btn">Resize in Centimeters</a>
+        <a href="resize.html?unit=mm" class="tool-btn">Resize in Millimeters</a>
+        <a href="resize.html?unit=in" class="tool-btn">Resize in Inches</a>
+      </div>
+    </section>
+
+    <!-- Category 6 -->
+    <section class="category-block">
+      <div class="category-title">Format Conversions</div>
+      <div class="tools-grid">
+        <a href="convert.html" class="tool-btn">Image Format Converter</a>
+        <a href="convert.html?to=jpg" class="tool-btn">Image to JPG</a>
+        <a href="convert.html?to=png" class="tool-btn">Image to PNG</a>
+        <a href="convert.html?to=webp" class="tool-btn">Image to WebP</a>
+        <a href="convert.html?from=webp&to=jpg" class="tool-btn">WEBP to JPG</a>
+        <a href="convert.html?from=webp&to=png" class="tool-btn">WEBP to PNG</a>
+        <a href="convert.html?from=png&to=jpg" class="tool-btn">PNG to JPEG</a>
+        <a href="convert.html?to=ico" class="tool-btn">Favicon Generator (ICO)</a>
+      </div>
+    </section>
+
+    <!-- Category 7 -->
+    <section class="category-block">
+      <div class="category-title">Image & PDF Tools</div>
+      <div class="tools-grid">
+        <a href="pdf.html" class="tool-btn">Image to PDF</a>
+        <a href="pdf.html?kb=50" class="tool-btn">JPG to PDF (Under 50KB)</a>
+        <a href="pdf.html?kb=100" class="tool-btn">JPG to PDF (Under 100KB)</a>
+        <a href="pdf.html?kb=200" class="tool-btn">JPG to PDF (Under 200KB)</a>
+        <a href="pdf.html?kb=500" class="tool-btn">JPG to PDF (Under 500KB)</a>
+        <a href="pdf.html?kb=1024" class="tool-btn">JPG to PDF (Under 1MB)</a>
+        <a href="pdf.html?mode=merge" class="tool-btn">Merge Multiple PDFs</a>
+        <a href="pdf.html?mode=pdftoimg" class="tool-btn">PDF to JPG</a>
+      </div>
+    </section>
+
+    <div class="seo-section">
+      <h2>Why Use FastImgTools?</h2>
+      <p>FastImgTools provides fast, free, and secure online utilities for students, job applicants, and professionals. Whether you need to compress a photo under 20KB or 50KB for SSC, UPSC, and Railway forms, add your name and date on a passport photo, or scan documents with perspective crop, every tool works directly inside your web browser.</p>
+      <p><strong>100% Privacy Guarantee:</strong> Unlike server-based websites, FastImgTools processes all images and PDFs locally on your device using HTML5 technology. Your personal documents and photos are never uploaded to any external server.</p>
+    </div>
+  </main>
+
+  <aside>
+    <div class="sidebar-card">
+      <h3>Popular Form Tools</h3>
+      <ul class="sidebar-list">
+        <li><a href="compress.html?kb=20">Compress Photo to 20KB</a></li>
+        <li><a href="compress.html?kb=50">Compress Photo to 50KB</a></li>
+        <li><a href="passport.html?mode=namedate">Photo with Name & Date</a></li>
+        <li><a href="passport.html?sheet=a4">A4 Passport Photo Sheet</a></li>
+        <li><a href="crop.html?mode=perspective">4-Corner Document Scanner</a></li>
+        <li><a href="pdf.html?kb=200">Create PDF Under 200KB</a></li>
+      </ul>
     </div>
 
-    <div id="editorSection" class="hidden">
-      <!-- Crop Mode Switcher -->
-      <div class="mode-toggle">
-        <button id="normalModeBtn" class="mode-btn active" type="button">Normal Crop</button>
-        <button id="perspectiveModeBtn" class="mode-btn" type="button">Perspective Crop</button>
-      </div>
+    <div class="sidebar-card">
+      <h3>Quick Links</h3>
+      <ul class="sidebar-list">
+        <li><a href="about.html">About FastImgTools</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms & Conditions</a></li>
+        <li><a href="contact.html">Contact Support</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
 
-      <div class="preview-wrapper">
-        <canvas id="cropCanvas"></canvas>
-      </div>
-
-      <div class="controls">
-        <div class="control-group">
-          <label for="formatSelect">Output Format:</label>
-          <select id="formatSelect">
-            <option value="image/webp">WebP (Smallest Size)</option>
-            <option value="image/jpeg">JPG / JPEG</option>
-            <option value="image/png">PNG (Lossless)</option>
-            <option value="application/pdf">PDF Document (Image to PDF)</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <label for="qualityRange">Quality / Compression: <span id="qualityValue">80</span>%</label>
-          <input type="range" id="qualityRange" min="10" max="100" value="80" />
-        </div>
-
-        <div class="button-group">
-          <button id="resetCropBtn" class="btn secondary" type="button">Reset Crop</button>
-          <button id="processBtn" class="btn primary" type="button">Process & Download</button>
-        </div>
-      </div>
-
-      <p id="statusText" class="status"></p>
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>FastImgTools</h4>
+      <p>Your privacy matters. All image compression, resizing, cropping, and PDF conversions happen 100% inside your browser. No files are stored on any server.</p>
+    </div>
+    <div>
+      <h4>Top Tools</h4>
+      <ul>
+        <li><a href="compress.html">Image Compressor</a></li>
+        <li><a href="resize.html">Image Resizer</a></li>
+        <li><a href="passport.html">Passport Photo Maker</a></li>
+        <li><a href="pdf.html">Image to PDF</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Exam Presets</h4>
+      <ul>
+        <li><a href="resize.html?preset=ssc">SSC Photo & Signature</a></li>
+        <li><a href="resize.html?preset=upsc">UPSC Photo Resize</a></li>
+        <li><a href="resize.html?preset=pan">PAN Card Resize</a></li>
+        <li><a href="compress.html?kb=20">20KB Signature Maker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
     </div>
   </div>
+  <div class="copyright">© 2026 FastImgTools.in — All Rights Reserved.</div>
+</footer>
 
-  <!-- AdSense ke liye zaroori Content & FAQs -->
-  <section class="info-section">
-    <h2>How to Compress, Crop & Convert Images to WebP, JPG, PNG, or PDF?</h2>
-    <ol>
-      <li>Click on <strong>Choose File</strong> and select any image or document photo from your phone or computer.</li>
-      <li>Choose <strong>Normal Crop</strong> for standard rectangular cropping, or <strong>Perspective Crop</strong> to straighten tilted documents using the 4 blue corner dots.</li>
-      <li>Select your output format: <strong>WebP</strong>, <strong>JPG</strong>, <strong>PNG</strong>, or <strong>PDF Document</strong>.</li>
-      <li>Adjust the quality slider to control file size, then click <strong>Process & Download</strong>.</li>
-    </ol>
+<script>
+  function filterTools() {
+    const query = document.getElementById('toolSearch').value.toLowerCase().trim();
+    const categories = document.querySelectorAll('.category-block');
+    let totalVisible = 0;
 
-    <h2>Why Convert Images to WebP or PDF?</h2>
-    <p>WebP reduces image file sizes by 25% to 35% without losing noticeable quality, making websites load faster. Converting scanned photos or documents to PDF makes them easy to print, share, and submit on official portals.</p>
+    categories.forEach(cat => {
+      const buttons = cat.querySelectorAll('.tool-btn');
+      let catVisible = 0;
+      buttons.forEach(btn => {
+        if (btn.textContent.toLowerCase().includes(query)) {
+          btn.style.display = 'flex';
+          catVisible++;
+          totalVisible++;
+        } else {
+          btn.style.display = 'none';
+        }
+      });
+      cat.style.display = catVisible > 0 ? 'block' : 'none';
+    });
 
-    <h2>Frequently Asked Questions (FAQs)</h2>
-    <div class="faq-item">
-      <h3>Are my uploaded photos safe?</h3>
-      <p>Yes, 100%. All cropping, compression, and PDF conversion happens directly inside your web browser. Your files are never uploaded to any external server.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Is this tool completely free to use?</h3>
-      <p>Yes, you can compress, crop, and convert unlimited images to JPG, PNG, WebP, or PDF for free without watermarks or sign-up.</p>
-    </div>
-  </section>
+    document.getElementById('noResults').style.display = totalVisible === 0 ? 'block' : 'none';
+  }
+</script>
 
-  <footer>
-    <p>© 2026 FastImgTools. All rights reserved.</p>
-    <div class="footer-links">
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact Us</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
-    </div>
-  </footer>
-
-  <!-- jsPDF library Image to PDF ke liye -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>
