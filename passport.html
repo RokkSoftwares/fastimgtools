@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passport Size Photo Maker & A4 Sheet Online (Name & Date) | FastImgTools</title>
+  <meta name="description" content="Free online passport size photo maker (3.5x4.5 cm, 2x2 inch). Add Name & Date of Photo strip for SSC/govt exams and create printable A4 photo sheets in 300 DPI." />
+  <link rel="canonical" href="https://fastimgtools.in/passport.html" />
+  <meta property="og:site_name" content="FastImgTools" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: #f4f6f9; color: #222; line-height: 1.5; }
+
+    /* Navbar */
+    header { background: #0b3c7d; color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1240px; margin: auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo span { background: #fff; color: #0b3c7d; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 16px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a { color: #e6eef8; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover, nav a.active { color: #fff; text-decoration: underline; }
+
+    /* Main Layout */
+    .main-wrap { max-width: 1240px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 290px; gap: 22px; }
+    @media (max-width: 920px) { .main-wrap { grid-template-columns: 1fr; } }
+
+    .content-box { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 22px; }
+    .breadcrumb { font-size: 13px; color: #64748b; margin-bottom: 10px; }
+    .breadcrumb a { color: #0b3c7d; text-decoration: none; }
+    h1 { font-size: 23px; color: #111; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #555; margin-bottom: 18px; }
+
+    /* Upload Area */
+    .upload-area { border: 2px dashed #93b0d6; background: #f8fbff; border-radius: 8px; padding: 32px 16px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .upload-area:hover, .upload-area.dragover { border-color: #0b3c7d; background: #eef5ff; }
+    .upload-btn { display: inline-block; background: #0b3c7d; color: #fff; padding: 11px 24px; border-radius: 6px; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .upload-hint { font-size: 13px; color: #64748b; }
+    #fileInput { display: none; }
+
+    /* Workspace */
+    .workspace { display: none; margin-top: 20px; }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+    .tab-btn { padding: 8px 16px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 5px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: #0b3c7d; color: #fff; border-color: #0b3c7d; }
+
+    .editor-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
+    @media (max-width: 780px) { .editor-grid { grid-template-columns: 1fr; } }
+
+    .control-card { background: #f8fafd; border: 1px solid #dce3ec; border-radius: 7px; padding: 16px; }
+    .section-label { font-size: 13.5px; font-weight: 700; color: #0b3c7d; margin-bottom: 8px; display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+    .field-group { margin-bottom: 10px; }
+    .field-group label { display: block; font-size: 12.5px; font-weight: 600; color: #1e293b; margin-bottom: 4px; }
+    .field-group input[type="text"], .field-group input[type="number"], .field-group select {
+      width: 100%; padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 14px; background: #fff;
+    }
+
+    .slider-row { margin-bottom: 10px; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 3px; }
+    .slider-row input[type="range"] { width: 100%; accent-color: #0b3c7d; }
+
+    .check-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 12px; font-size: 13.5px; }
+    .check-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; color: #1e293b; }
+    .check-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: #0b3c7d; }
+
+    .namedate-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+    .today-btn { background: #e2e8f0; border: none; padding: 4px 9px; border-radius: 4px; font-size: 11.5px; font-weight: 600; cursor: pointer; margin-left: 6px; color: #1e293b; }
+    .today-btn:hover { background: #cbd5e1; }
+
+    .sheet-box { display: none; background: #eef5ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+
+    /* Preview Panel */
+    .preview-card { border: 1px solid #dce3ec; border-radius: 7px; padding: 14px; background: #fff; text-align: center; }
+    .preview-card h4 { font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .preview-stage { background: #e2e8f0; padding: 16px; border-radius: 6px; display: flex; align-items: center; justify-content: center; min-height: 280px; }
+    .preview-stage img { max-width: 100%; max-height: 360px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); background: #fff; }
+    .meta-info { margin-top: 10px; font-size: 13px; color: #334155; font-weight: 500; }
+
+    .download-bar { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+    .download-btn { background: #15803d; color: #fff; text-decoration: none; padding: 11px 22px; border-radius: 6px; font-size: 14.5px; font-weight: 700; display: inline-block; }
+    .download-btn:hover { background: #166534; }
+    .print-btn { background: #0b3c7d; color: #fff; border: none; padding: 11px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .print-btn:hover { background: #082d5e; }
+    .reset-btn { background: #e2e8f0; color: #1e293b; border: none; padding: 11px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+
+    /* SEO & Guide Section */
+    .seo-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e5ebf2; font-size: 14px; color: #334155; }
+    .seo-section h2 { font-size: 17px; color: #111; margin: 14px 0 8px; }
+    .seo-section ol { margin-left: 20px; margin-bottom: 12px; }
+    .seo-section li { margin-bottom: 6px; }
+    .faq-item { background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+    .faq-item strong { display: block; color: #0b3c7d; margin-bottom: 4px; }
+
+    /* Sidebar */
+    .sidebar-card { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .sidebar-card h3 { font-size: 15px; color: #0b3c7d; margin-bottom: 10px; border-bottom: 1px solid #e5ebf2; padding-bottom: 6px; }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li { margin-bottom: 7px; }
+    .sidebar-list a { text-decoration: none; color: #334155; font-size: 13.5px; display: block; padding: 5px 8px; border-radius: 4px; background: #f8fafd; }
+    .sidebar-list a:hover { background: #e8f0fe; color: #0b3c7d; font-weight: 600; }
+
+    /* Footer */
+    footer { background: #0b3c7d; color: #e2e8f0; margin-top: 36px; padding: 28px 16px 18px; }
+    .footer-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    footer h4 { color: #fff; font-size: 15px; margin-bottom: 10px; }
+    footer p, footer a { font-size: 13px; color: #cbd5e1; text-decoration: none; line-height: 1.7; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    footer ul { list-style: none; }
+    .copyright { max-width: 1240px; margin: 20px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); text-align: center; font-size: 12.5px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span>FIT</span> FastImgTools</a>
+    <nav>
+      <a href="compress.html">Compress Image</a>
+      <a href="resize.html">Resize Pixel</a>
+      <a href="passport.html" class="active">Passport Photo</a>
+      <a href="crop.html">Crop & Scan</a>
+      <a href="convert.html">Convert</a>
+      <a href="edit.html">Edit</a>
+      <a href="pdf.html">PDF Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="main-wrap">
+  <main class="content-box">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Passport Photo Maker</div>
+    <h1 id="pageTitle">Passport Size Photo Maker & A4 Sheet Generator</h1>
+    <p class="subtitle">Create 3.5×4.5 cm or 2×2 inch passport photos, add Name & Date strip for exam forms, or generate a printable A4 photo sheet.</p>
+
+    <!-- Upload Area -->
+    <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-btn">+ Select Portrait Photo</div>
+      <p class="upload-hint">or drag & drop your JPG, PNG, or WebP photo here (100% browser-based & private)</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" />
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace" id="workspace">
+      <div class="mode-tabs">
+        <button class="tab-btn active" id="tabSingle" onclick="switchOutputMode('single')">Single Passport Photo (Online Upload)</button>
+        <button class="tab-btn" id="tabSheet" onclick="switchOutputMode('sheet')">A4 Printable Photo Sheet (300 DPI)</button>
+      </div>
+
+      <div class="editor-grid">
+        <!-- Left Controls -->
+        <div class="control-card">
+          <span class="section-label">1. Photo Size & Framing</span>
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="sizePreset">Photo Dimensions (300 DPI)</label>
+              <select id="sizePreset" onchange="renderOutput()">
+                <option value="413x531" selected>Indian Passport (3.5 × 4.5 cm)</option>
+                <option value="600x600">US / Visa / OCI (2 × 2 Inch)</option>
+                <option value="295x413">PAN Card Size (2.5 × 3.5 cm)</option>
+                <option value="236x295">Stamp Size (2.0 × 2.5 cm)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bgColor">Background Fill (If transparent)</label>
+              <select id="bgColor" onchange="renderOutput()">
+                <option value="#ffffff" selected>White (#FFFFFF)</option>
+                <option value="#d9ecff">Light Blue</option>
+                <option value="#f1f5f9">Light Gray</option>
+                <option value="#dc2626">Red</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <label><span>Zoom Photo</span><span id="zoomVal">100%</span></label>
+            <input type="range" id="zoomSlider" min="80" max="220" value="100" oninput="document.getElementById('zoomVal').textContent=this.value+'%'; renderOutput();" />
+          </div>
+          <div class="grid-2">
+            <div class="slider-row">
+              <label><span>Move Left / Right</span><span id="xVal">0</span></label>
+              <input type="range" id="xSlider" min="-40" max="40" value="0" oninput="document.getElementById('xVal').textContent=this.value; renderOutput();" />
+            </div>
+            <div class="slider-row">
+              <label><span>Move Up / Down</span><span id="yVal">0</span></label>
+              <input type="range" id="ySlider" min="-40" max="40" value="0" oninput="document.getElementById('yVal').textContent=this.value; renderOutput();" />
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label><input type="checkbox" id="enableNameDate" onchange="toggleNameDateBox(); renderOutput();" /> Add Name & Date Strip</label>
+            <label><input type="checkbox" id="enableBorder" checked onchange="renderOutput();" /> Add Thin Border</label>
+          </div>
+
+          <!-- Name & Date Strip Controls -->
+          <div class="namedate-box" id="nameDateBox" style="display:none;">
+            <div class="grid-2" style="margin-bottom:0;">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="nameInput">Candidate Name</label>
+                <input type="text" id="nameInput" placeholder="e.g. RAHUL SHARMA" oninput="renderOutput()" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="dateInput">Date (DOP / DOB) <button type="button" class="today-btn" onclick="setTodayDate()">Today</button></label>
+                <input type="text" id="dateInput" placeholder="e.g. 11-12-2026" oninput="renderOutput()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- A4 Sheet Controls -->
+          <div class="sheet-box" id="sheetBox">
+            <span class="section-label">2. A4 Sheet Layout Settings (2480 × 3508 px)</span>
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="copyCount">Number of Copies on A4 Paper</label>
+              <select id="copyCount" onchange="renderOutput()">
+                <option value="5">5 Photos (1 Row)</option>
+                <option value="10">10 Photos (2 Rows)</option>
+                <option value="15">15 Photos (3 Rows)</option>
+                <option value="20" selected>20 Photos (4 Rows)</option>
+                <option value="25">25 Photos (5 Rows)</option>
+                <option value="30">30 Photos (6 Rows)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Single Photo File Size Option -->
+          <div id="singleSizeBox">
+            <div class="grid-2" style="margin-bottom:0;">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="maxKbInput">Max File Size (Optional KB)</label>
+                <input type="number" id="maxKbInput" placeholder="e.g. 50" min="10" max="5000" onchange="renderOutput()" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="formatSelect">Output Format</label>
+                <select id="formatSelect" onchange="renderOutput()">
+                  <option value="image/jpeg" selected>JPG / JPEG</option>
+                  <option value="image/png">PNG (High Quality)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Preview -->
+        <div class="preview-card">
+          <h4 id="previewHeading">Passport Photo Preview</h4>
+          <div class="preview-stage">
+            <img id="outputPreview" alt="Passport photo output" />
+          </div>
+          <div class="meta-info" id="outputMeta">-</div>
+
+          <div class="download-bar">
+            <a id="downloadLink" class="download-btn" download="fastimgtools-passport.jpg">Download Photo</a>
+            <button type="button" class="print-btn" id="printBtn" style="display:none;" onclick="printSheet()">Print A4 Sheet</button>
+            <button type="button" class="reset-btn" onclick="document.getElementById('fileInput').click()">Change Photo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Guide & FAQs -->
+    <div class="seo-section">
+      <h2>How to Make a Passport Size Photo with Name & Date Online?</h2>
+      <ol>
+        <li>Click <strong>Select Portrait Photo</strong> and upload a clear front-facing photo.</li>
+        <li>Choose the required dimension: <strong>Indian Passport (3.5 × 4.5 cm)</strong> or <strong>US/Visa (2 × 2 Inch)</strong>, and use the Zoom and Move sliders to center your face.</li>
+        <li>Tick <strong>Add Name & Date Strip</strong> if your SSC, Railway, or State PSC application requires your name and Date of Photo (DOP) printed at the bottom.</li>
+        <li>Switch to <strong>A4 Printable Photo Sheet</strong> if you want 5 to 30 copies arranged neatly on an A4 page for printing, or download the single photo directly under 50 KB.</li>
+      </ol>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <strong>How do I add Name and Date of Photo (DOP) for SSC and government exams?</strong>
+        Upload your passport photo, check the <strong>Add Name & Date Strip</strong> box, type your full name in capital letters and the date the photo was taken, and download the output JPEG. The white text strip is automatically placed at the bottom without distorting your face.
+      </div>
+      <div class="faq-item">
+        <strong>What paper size should I select when printing the A4 photo sheet?</strong>
+        The generated sheet is formatted at exact <strong>300 DPI A4 dimensions (2480 × 3508 pixels / 210 × 297 mm)</strong>. When printing on A4 glossy photo paper, set scale to <strong>100% (Actual Size / Fit to Page)</strong> so every photo prints at exact 3.5 × 4.5 cm.
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="sidebar-card">
+      <h3>Passport & ID Shortcuts</h3>
+      <ul class="sidebar-list">
+        <li><a href="passport.html">Passport Photo Maker (3.5×4.5 cm)</a></li>
+        <li><a href="passport.html?mode=namedate">Add Name & Date on Photo</a></li>
+        <li><a href="passport.html?sheet=a4">A4 Printable Photo Sheet</a></li>
+        <li><a href="resize.html?preset=ssc">SSC Photo & Signature Resize</a></li>
+        <li><a href="compress.html?kb=50">Compress Photo Under 50KB</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>More Image Tools</h3>
+      <ul class="sidebar-list">
+        <li><a href="compress.html">Exact KB Image Compressor</a></li>
+        <li><a href="resize.html">Resize Image (Pixel & CM)</a></li>
+        <li><a href="crop.html?mode=perspective">Perspective Document Scan</a></li>
+        <li><a href="pdf.html">Images to PDF Converter</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>FastImgTools</h4>
+      <p>Free, fast, and private online image tools. All processing happens locally inside your browser without uploading files to any server.</p>
+    </div>
+    <div>
+      <h4>Top Tools</h4>
+      <ul>
+        <li><a href="compress.html">Image Compressor</a></li>
+        <li><a href="resize.html">Image Resizer</a></li>
+        <li><a href="passport.html">Passport Photo Maker</a></li>
+        <li><a href="pdf.html">Image to PDF</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Exam Presets</h4>
+      <ul>
+        <li><a href="resize.html?preset=ssc">SSC Photo & Signature</a></li>
+        <li><a href="resize.html?preset=upsc">UPSC Photo Resize</a></li>
+        <li><a href="resize.html?preset=pan">PAN Card Resize</a></li>
+        <li><a href="compress.html?kb=20">20KB Signature Maker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 FastImgTools.in — All Rights Reserved.</div>
+</footer>
+
+<script>
+  let loadedImg = null;
+  let origFile = null;
+  let origUrl = null;
+  let outUrl = null;
+  let outputMode = 'single'; // 'single' or 'sheet'
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode');
+    const sheet = params.get('sheet');
+
+    if (mode === 'namedate') {
+      document.getElementById('pageTitle').textContent = 'Add Name & Date (DOP/DOB) on Passport Photo';
+      document.title = 'Add Name & Date on Passport Photo Online | FastImgTools';
+      document.getElementById('enableNameDate').checked = true;
+      toggleNameDateBox();
+      setTodayDate();
+    }
+    if (sheet === 'a4') {
+      document.getElementById('pageTitle').textContent = 'A4 Size Passport Photo Sheet Maker (300 DPI)';
+      document.title = 'A4 Passport Photo Sheet Maker Online | FastImgTools';
+      switchOutputMode('sheet');
+    }
+  });
+
+  function setTodayDate() {
+    const d = new Date();
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const yyyy = d.getFullYear();
+    document.getElementById('dateInput').value = `${dd}-${mm}-${yyyy}`;
+    if (loadedImg) renderOutput();
+  }
+
+  function toggleNameDateBox() {
+    const checked = document.getElementById('enableNameDate').checked;
+    document.getElementById('nameDateBox').style.display = checked ? 'block' : 'none';
+    if (checked && !document.getElementById('dateInput').value) {
+      setTodayDate();
+    }
+  }
+
+  function switchOutputMode(mode) {
+    outputMode = mode;
+    document.getElementById('tabSingle').classList.toggle('active', mode === 'single');
+    document.getElementById('tabSheet').classList.toggle('active', mode === 'sheet');
+    document.getElementById('sheetBox').style.display = mode === 'sheet' ? 'block' : 'none';
+    document.getElementById('singleSizeBox').style.display = mode === 'single' ? 'block' : 'none';
+    document.getElementById('printBtn').style.display = mode === 'sheet' ? 'inline-block' : 'none';
+    document.getElementById('previewHeading').textContent = mode === 'sheet' ? 'A4 Printable Sheet Preview (300 DPI)' : 'Passport Photo Preview';
+    document.getElementById('downloadLink').textContent = mode === 'sheet' ? 'Download A4 Sheet' : 'Download Passport Photo';
+    if (loadedImg) renderOutput();
+  }
+
+  // Drag & Drop
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    const kb = bytes / 1024;
+    return kb < 1024 ? kb.toFixed(1) + ' KB' : (kb / 1024).toFixed(2) + ' MB';
+  }
+
+  function handleFile(file) {
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image file (JPG, PNG, or WebP).');
+      return;
+    }
+    origFile = file;
+    if (origUrl) URL.revokeObjectURL(origUrl);
+    origUrl = URL.createObjectURL(file);
+
+    const img = new Image();
+    img.onload = () => {
+      loadedImg = img;
+      document.getElementById('workspace').style.display = 'block';
+      renderOutput();
+    };
+    img.src = origUrl;
+  }
+
+  function buildSinglePhotoCanvas() {
+    const [pw, ph] = document.getElementById('sizePreset').value.split('x').map(Number);
+    const bg = document.getElementById('bgColor').value;
+    const zoom = parseInt(document.getElementById('zoomSlider').value, 10) / 100;
+    const offX = parseInt(document.getElementById('xSlider').value, 10);
+    const offY = parseInt(document.getElementById('ySlider').value, 10);
+    const hasNameDate = document.getElementById('enableNameDate').checked;
+    const hasBorder = document.getElementById('enableBorder').checked;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = pw;
+    canvas.height = ph;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    // Fill background
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, pw, ph);
+
+    const stripH = hasNameDate ? Math.round(ph * 0.17) : 0;
+    const photoAreaH = ph - stripH;
+
+    // Cover-fit image inside photoAreaH
+    const baseScale = Math.max(pw / loadedImg.naturalWidth, photoAreaH / loadedImg.naturalHeight) * zoom;
+    const drawW = loadedImg.naturalWidth * baseScale;
+    const drawH = loadedImg.naturalHeight * baseScale;
+    const dx = (pw - drawW) / 2 + (offX / 100) * pw;
+    const dy = (photoAreaH - drawH) / 2 + (offY / 100) * photoAreaH;
+
+    ctx.drawImage(loadedImg, dx, dy, drawW, drawH);
+
+    // Draw Name & Date Strip at bottom
+    if (hasNameDate) {
+      const stripY = ph - stripH;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, stripY, pw, stripH);
+
+      ctx.strokeStyle = '#333333';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, stripY);
+      ctx.lineTo(pw, stripY);
+      ctx.stroke();
+
+      const rawName = (document.getElementById('nameInput').value || 'YOUR NAME').trim().toUpperCase();
+      const rawDate = (document.getElementById('dateInput').value || '').trim();
+
+      ctx.fillStyle = '#000000';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      let fontSize = Math.max(12, Math.round(stripH * 0.34));
+      ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+      while (ctx.measureText(rawName).width > pw - 16 && fontSize > 9) {
+        fontSize--;
+        ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+      }
+
+      if (rawDate) {
+        ctx.fillText(rawName, pw / 2, stripY + stripH * 0.33);
+        const dateFont = Math.max(10, Math.round(fontSize * 0.88));
+        ctx.font = `bold ${dateFont}px Arial, sans-serif`;
+        ctx.fillText(`DOP: ${rawDate}`, pw / 2, stripY + stripH * 0.73);
+      } else {
+        ctx.fillText(rawName, pw / 2, stripY + stripH * 0.52);
+      }
+    }
+
+    // Thin outer border
+    if (hasBorder) {
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, pw - 2, ph - 2);
+    }
+
+    return canvas;
+  }
+
+  function buildA4SheetCanvas(singleCanvas) {
+    // A4 at 300 DPI = 2480 x 3508 px
+    const a4W = 2480;
+    const a4H = 3508;
+    const sheet = document.createElement('canvas');
+    sheet.width = a4W;
+    sheet.height = a4H;
+    const ctx = sheet.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, a4W, a4H);
+
+    const copies = parseInt(document.getElementById('copyCount').value, 10) || 20;
+    const pw = singleCanvas.width;
+    const ph = singleCanvas.height;
+
+    const gap = 36;
+    const cols = Math.min(5, Math.floor((a4W - 120 + gap) / (pw + gap)));
+    const totalGridW = cols * pw + (cols - 1) * gap;
+    const startX = Math.round((a4W - totalGridW) / 2);
+    const startY = 85;
+
+    for (let i = 0; i < copies; i++) {
+      const r = Math.floor(i / cols);
+      const c = i % cols;
+      const x = startX + c * (pw + gap);
+      const y = startY + r * (ph + gap);
+      if (y + ph > a4H - 40) break;
+      ctx.drawImage(singleCanvas, x, y);
+    }
+
+    return sheet;
+  }
+
+  function canvasToBlobAsync(canvas, mime, quality) {
+    return new Promise(resolve => canvas.toBlob(blob => resolve(blob), mime, quality));
+  }
+
+  async function renderOutput() {
+    if (!loadedImg) return;
+    const singleCanvas = buildSinglePhotoCanvas();
+    const finalCanvas = outputMode === 'sheet' ? buildA4SheetCanvas(singleCanvas) : singleCanvas;
+
+    const mime = outputMode === 'sheet' ? 'image/jpeg' : document.getElementById('formatSelect').value;
+    const maxKb = outputMode === 'single' ? parseFloat(document.getElementById('maxKbInput').value) : 0;
+
+    let finalBlob = null;
+    if (maxKb && maxKb >= 10 && mime !== 'image/png') {
+      const targetBytes = maxKb * 1024;
+      let minQ = 0.05, maxQ = 0.98, bestBlob = null;
+      for (let i = 0; i < 8; i++) {
+        const midQ = (minQ + maxQ) / 2;
+        const blob = await canvasToBlobAsync(finalCanvas, mime, midQ);
+        if (blob.size <= targetBytes) {
+          bestBlob = blob;
+          minQ = midQ;
+        } else {
+          maxQ = midQ;
+        }
+      }
+      finalBlob = bestBlob || await canvasToBlobAsync(finalCanvas, mime, 0.05);
+    } else {
+      finalBlob = await canvasToBlobAsync(finalCanvas, mime, 0.95);
+    }
+
+    if (outUrl) URL.revokeObjectURL(outUrl);
+    outUrl = URL.createObjectURL(finalBlob);
+
+    const ext = mime === 'image/png' ? 'png' : 'jpg';
+    const dlLink = document.getElementById('downloadLink');
+    dlLink.href = outUrl;
+    dlLink.download = outputMode === 'sheet' ? `fastimgtools-a4-sheet.${ext}` : `fastimgtools-passport.${ext}`;
+
+    document.getElementById('outputPreview').src = outUrl;
+    document.getElementById('outputMeta').textContent = `${finalCanvas.width} × ${finalCanvas.height} px (300 DPI) | File Size: ${formatBytes(finalBlob.size)}`;
+  }
+
+  function printSheet() {
+    if (!outUrl) return;
+    const win = window.open('', '_blank');
+    win.document.write(`
+      <html>
+        <head><title>Print Passport Photo Sheet - FastImgTools</title>
+        <style>@page { size: A4; margin: 0; } body { margin: 0; display: flex; justify-content: center; } img { width: 210mm; height: auto; }</style>
+        </head>
+        <body onload="window.print(); window.close();">
+          <img src="${outUrl}" />
+        </body>
+      </html>
+    `);
+    win.document.close();
+  }
+</script>
+
+</body>
+</html>
