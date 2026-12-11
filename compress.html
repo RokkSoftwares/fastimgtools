@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compress Image Size in KB Online - Free Photo Compressor | FastImgTools</title>
+  <meta name="description" content="Free online image compressor to reduce photo size to exact 20KB, 50KB, 100KB, or 200KB for SSC, UPSC, PAN card, and govt forms. 100% browser-based." />
+  <link rel="canonical" href="https://fastimgtools.in/compress.html" />
+  <meta property="og:site_name" content="FastImgTools" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: #f4f6f9; color: #222; line-height: 1.5; }
+
+    /* Navbar */
+    header { background: #0b3c7d; color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1240px; margin: auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo span { background: #fff; color: #0b3c7d; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 16px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a { color: #e6eef8; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover, nav a.active { color: #fff; text-decoration: underline; }
+
+    /* Main Layout */
+    .main-wrap { max-width: 1240px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 290px; gap: 22px; }
+    @media (max-width: 920px) { .main-wrap { grid-template-columns: 1fr; } }
+
+    .content-box { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 22px; }
+    .breadcrumb { font-size: 13px; color: #64748b; margin-bottom: 10px; }
+    .breadcrumb a { color: #0b3c7d; text-decoration: none; }
+    h1 { font-size: 23px; color: #111; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #555; margin-bottom: 18px; }
+
+    /* Upload Area */
+    .upload-area { border: 2px dashed #93b0d6; background: #f8fbff; border-radius: 8px; padding: 32px 16px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .upload-area:hover, .upload-area.dragover { border-color: #0b3c7d; background: #eef5ff; }
+    .upload-btn { display: inline-block; background: #0b3c7d; color: #fff; padding: 11px 24px; border-radius: 6px; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .upload-hint { font-size: 13px; color: #64748b; }
+    #fileInput { display: none; }
+
+    /* Controls Panel */
+    .workspace { display: none; margin-top: 20px; }
+    .mode-tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+    .tab-btn { padding: 8px 16px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 5px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: #0b3c7d; color: #fff; border-color: #0b3c7d; }
+
+    .control-card { background: #f8fafd; border: 1px solid #dce3ec; border-radius: 7px; padding: 16px; margin-bottom: 18px; }
+    .input-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .input-row label { font-size: 14px; font-weight: 600; color: #1e293b; }
+    .input-row input[type="number"] { width: 120px; padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 15px; font-weight: 600; }
+    .input-row select { padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 14px; background: #fff; }
+    .action-btn { background: #0b3c7d; color: #fff; border: none; padding: 9px 18px; border-radius: 5px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .action-btn:hover { background: #082d5e; }
+
+    .preset-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill { padding: 5px 11px; font-size: 12.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 20px; cursor: pointer; color: #334155; font-weight: 500; }
+    .pill:hover, .pill.active { background: #0b3c7d; color: #fff; border-color: #0b3c7d; }
+
+    .slider-wrap { display: none; }
+    .slider-wrap input[type="range"] { width: 100%; max-width: 340px; accent-color: #0b3c7d; }
+
+    /* Comparison Grid */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    @media (max-width: 640px) { .compare-grid { grid-template-columns: 1fr; } }
+    .img-box { border: 1px solid #dce3ec; border-radius: 7px; padding: 12px; background: #fff; text-align: center; }
+    .img-box h4 { font-size: 14px; color: #475569; margin-bottom: 8px; }
+    .img-box img { max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 4px; background: #f1f5f9; border: 1px solid #e2e8f0; }
+    .meta-info { margin-top: 8px; font-size: 13px; color: #334155; }
+    .badge-saved { display: inline-block; margin-top: 6px; padding: 3px 10px; background: #dcfce7; color: #166534; font-weight: 700; font-size: 12.5px; border-radius: 12px; }
+
+    .download-bar { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+    .download-btn { background: #15803d; color: #fff; text-decoration: none; padding: 12px 26px; border-radius: 6px; font-size: 15px; font-weight: 700; display: inline-block; }
+    .download-btn:hover { background: #166534; }
+    .reset-btn { background: #e2e8f0; color: #1e293b; border: none; padding: 12px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+    .status-msg { font-size: 13.5px; color: #0b3c7d; font-weight: 600; margin-top: 8px; }
+
+    /* SEO & Guide Section */
+    .seo-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e5ebf2; font-size: 14px; color: #334155; }
+    .seo-section h2 { font-size: 17px; color: #111; margin: 14px 0 8px; }
+    .seo-section ol, .seo-section ul { margin-left: 20px; margin-bottom: 12px; }
+    .seo-section li { margin-bottom: 6px; }
+    .faq-item { background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+    .faq-item strong { display: block; color: #0b3c7d; margin-bottom: 4px; }
+
+    /* Sidebar */
+    .sidebar-card { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .sidebar-card h3 { font-size: 15px; color: #0b3c7d; margin-bottom: 10px; border-bottom: 1px solid #e5ebf2; padding-bottom: 6px; }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li { margin-bottom: 7px; }
+    .sidebar-list a { text-decoration: none; color: #334155; font-size: 13.5px; display: block; padding: 5px 8px; border-radius: 4px; background: #f8fafd; }
+    .sidebar-list a:hover { background: #e8f0fe; color: #0b3c7d; font-weight: 600; }
+
+    /* Footer */
+    footer { background: #0b3c7d; color: #e2e8f0; margin-top: 36px; padding: 28px 16px 18px; }
+    .footer-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    footer h4 { color: #fff; font-size: 15px; margin-bottom: 10px; }
+    footer p, footer a { font-size: 13px; color: #cbd5e1; text-decoration: none; line-height: 1.7; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    footer ul { list-style: none; }
+    .copyright { max-width: 1240px; margin: 20px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); text-align: center; font-size: 12.5px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span>FIT</span> FastImgTools</a>
+    <nav>
+      <a href="compress.html" class="active">Compress Image</a>
+      <a href="resize.html">Resize Pixel</a>
+      <a href="passport.html">Passport Photo</a>
+      <a href="crop.html">Crop & Scan</a>
+      <a href="convert.html">Convert</a>
+      <a href="edit.html">Edit</a>
+      <a href="pdf.html">PDF Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="main-wrap">
+  <main class="content-box">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Compress Image in KB</div>
+    <h1 id="pageTitle">Compress Image Size in KB Online</h1>
+    <p class="subtitle">Reduce JPG, PNG, or WebP photo size to an exact target KB (like 20KB, 50KB, 100KB) directly in your browser.</p>
+
+    <!-- Upload Box -->
+    <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-btn">+ Select Image to Compress</div>
+      <p class="upload-hint">or drag & drop your JPG, PNG, or WebP file here (100% private, processed on your device)</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" />
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace" id="workspace">
+      <div class="mode-tabs">
+        <button class="tab-btn active" id="tabTarget" onclick="switchMode('target')">Exact Target Size (KB)</button>
+        <button class="tab-btn" id="tabQuality" onclick="switchMode('quality')">Manual Quality Slider</button>
+      </div>
+
+      <!-- Mode 1: Exact KB -->
+      <div class="control-card" id="targetControls">
+        <div class="input-row">
+          <label for="targetKbInput">Target File Size (KB):</label>
+          <input type="number" id="targetKbInput" value="50" min="2" max="5000" />
+          <select id="targetFormat">
+            <option value="image/jpeg">JPG / JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+          <button class="action-btn" onclick="runCompression()">Compress Now</button>
+        </div>
+        <div class="preset-pills" id="presetPills">
+          <span class="pill" onclick="setPresetKB(5, this)">5 KB</span>
+          <span class="pill" onclick="setPresetKB(10, this)">10 KB</span>
+          <span class="pill" onclick="setPresetKB(15, this)">15 KB</span>
+          <span class="pill" onclick="setPresetKB(20, this)">20 KB (Sign)</span>
+          <span class="pill" onclick="setPresetKB(30, this)">30 KB</span>
+          <span class="pill active" onclick="setPresetKB(50, this)">50 KB (Photo)</span>
+          <span class="pill" onclick="setPresetKB(100, this)">100 KB</span>
+          <span class="pill" onclick="setPresetKB(200, this)">200 KB</span>
+          <span class="pill" onclick="setPresetKB(500, this)">500 KB</span>
+          <span class="pill" onclick="setPresetKB(1024, this)">1 MB</span>
+        </div>
+        <div class="status-msg" id="statusMsg"></div>
+      </div>
+
+      <!-- Mode 2: Manual Quality -->
+      <div class="control-card slider-wrap" id="qualityControls">
+        <div class="input-row">
+          <label for="qualitySlider">Compression Quality: <span id="qualityVal">75</span>%</label>
+          <input type="range" id="qualitySlider" min="5" max="100" value="75" oninput="document.getElementById('qualityVal').textContent=this.value" onchange="runCompression()" />
+          <select id="manualFormat" onchange="runCompression()">
+            <option value="image/jpeg">JPG / JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Before / After Preview -->
+      <div class="compare-grid">
+        <div class="img-box">
+          <h4>Original Image</h4>
+          <img id="origPreview" alt="Original preview" />
+          <div class="meta-info" id="origMeta">Size: -</div>
+        </div>
+        <div class="img-box">
+          <h4>Compressed Image</h4>
+          <img id="compPreview" alt="Compressed preview" />
+          <div class="meta-info" id="compMeta">Size: -</div>
+          <div class="badge-saved" id="savedBadge" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="download-bar">
+        <a id="downloadLink" class="download-btn" download="fastimgtools-compressed.jpg">Download Compressed Image</a>
+        <button class="reset-btn" onclick="document.getElementById('fileInput').click()">Upload Another Photo</button>
+      </div>
+    </div>
+
+    <!-- SEO Guide & FAQs -->
+    <div class="seo-section">
+      <h2>How to Compress an Image to an Exact KB Size?</h2>
+      <ol>
+        <li>Click on <strong>Select Image to Compress</strong> and choose your JPG, PNG, or WebP photo.</li>
+        <li>Enter your required file size in KB (for example, <strong>20 KB</strong> for signature or <strong>50 KB</strong> for passport photo) or click one of the quick preset buttons.</li>
+        <li>Click <strong>Compress Now</strong> to automatically adjust image quality and fit under your target size.</li>
+        <li>Check the compressed file size preview and click <strong>Download Compressed Image</strong>.</li>
+      </ol>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <strong>How do I compress a photo under 20KB or 50KB for SSC, UPSC, and Railway forms?</strong>
+        Simply upload your scanned photo or signature, click the <strong>20 KB</strong> or <strong>50 KB</strong> preset button, and download the output JPEG file. It stays safely below the portal limit while keeping text and facial features clear.
+      </div>
+      <div class="faq-item">
+        <strong>Are my personal photos uploaded to any server?</strong>
+        No. FastImgTools uses HTML5 Canvas technology to compress images directly inside your web browser. Your files remain on your phone or computer at all times.
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="sidebar-card">
+      <h3>Exact KB Presets</h3>
+      <ul class="sidebar-list">
+        <li><a href="compress.html?kb=10">Compress JPEG to 10KB</a></li>
+        <li><a href="compress.html?kb=20">Compress Signature to 20KB</a></li>
+        <li><a href="compress.html?kb=50">Compress Photo to 50KB</a></li>
+        <li><a href="compress.html?kb=100">Compress Image to 100KB</a></li>
+        <li><a href="compress.html?kb=200">Compress Image to 200KB</a></li>
+        <li><a href="compress.html?kb=500">Compress Image to 500KB</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>Related Tools</h3>
+      <ul class="sidebar-list">
+        <li><a href="resize.html">Resize Image (Pixel & CM)</a></li>
+        <li><a href="passport.html">Passport Size Photo Maker</a></li>
+        <li><a href="passport.html?mode=namedate">Add Name & Date on Photo</a></li>
+        <li><a href="pdf.html?kb=200">JPG to PDF Under 200KB</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>FastImgTools</h4>
+      <p>Free, fast, and private online image tools. All processing happens locally inside your browser without uploading files to any server.</p>
+    </div>
+    <div>
+      <h4>Top Tools</h4>
+      <ul>
+        <li><a href="compress.html">Image Compressor</a></li>
+        <li><a href="resize.html">Image Resizer</a></li>
+        <li><a href="passport.html">Passport Photo Maker</a></li>
+        <li><a href="pdf.html">Image to PDF</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Exam Presets</h4>
+      <ul>
+        <li><a href="resize.html?preset=ssc">SSC Photo & Signature</a></li>
+        <li><a href="resize.html?preset=upsc">UPSC Photo Resize</a></li>
+        <li><a href="resize.html?preset=pan">PAN Card Resize</a></li>
+        <li><a href="compress.html?kb=20">20KB Signature Maker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 FastImgTools.in — All Rights Reserved.</div>
+</footer>
+
+<script>
+  let loadedImg = null;
+  let origFile = null;
+  let currentMode = 'target';
+  let origUrl = null;
+  let compUrl = null;
+
+  // Read ?kb= parameter from URL
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const kb = parseInt(params.get('kb'), 10);
+    if (kb && kb >= 2) {
+      document.getElementById('targetKbInput').value = kb;
+      const label = kb >= 1024 ? (kb / 1024) + 'MB' : kb + 'KB';
+      document.getElementById('pageTitle').textContent = `Compress Image to ${label} Online`;
+      document.title = `Compress Image to ${label} Online - Free Photo Compressor | FastImgTools`;
+
+      document.querySelectorAll('#presetPills .pill').forEach(p => {
+        p.classList.remove('active');
+        if (p.textContent.startsWith(kb + ' KB') || (kb === 1024 && p.textContent.includes('1 MB'))) {
+          p.classList.add('active');
+        }
+      });
+    }
+  });
+
+  // Drag & Drop handlers
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) {
+      handleFile(e.target.files[0]);
+    }
+  });
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    const kb = bytes / 1024;
+    if (kb < 1024) return kb.toFixed(1) + ' KB';
+    return (kb / 1024).toFixed(2) + ' MB';
+  }
+
+  function handleFile(file) {
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image file (JPG, PNG, or WebP).');
+      return;
+    }
+    origFile = file;
+    if (origUrl) URL.revokeObjectURL(origUrl);
+    origUrl = URL.createObjectURL(file);
+
+    const img = new Image();
+    img.onload = () => {
+      loadedImg = img;
+      document.getElementById('origPreview').src = origUrl;
+      document.getElementById('origMeta').textContent = `Size: ${formatBytes(file.size)} | ${img.naturalWidth} × ${img.naturalHeight} px`;
+      document.getElementById('workspace').style.display = 'block';
+      runCompression();
+    };
+    img.src = origUrl;
+  }
+
+  function switchMode(mode) {
+    currentMode = mode;
+    document.getElementById('tabTarget').classList.toggle('active', mode === 'target');
+    document.getElementById('tabQuality').classList.toggle('active', mode === 'quality');
+    document.getElementById('targetControls').style.display = mode === 'target' ? 'block' : 'none';
+    document.getElementById('qualityControls').style.display = mode === 'quality' ? 'block' : 'none';
+    if (loadedImg) runCompression();
+  }
+
+  function setPresetKB(kb, el) {
+    document.getElementById('targetKbInput').value = kb;
+    document.querySelectorAll('#presetPills .pill').forEach(p => p.classList.remove('active'));
+    if (el) el.classList.add('active');
+    if (loadedImg) runCompression();
+  }
+
+  function canvasToBlobAsync(canvas, mime, quality) {
+    return new Promise(resolve => {
+      canvas.toBlob(blob => resolve(blob), mime, quality);
+    });
+  }
+
+  async function runCompression() {
+    if (!loadedImg) return;
+    const statusEl = document.getElementById('statusMsg');
+    statusEl.textContent = 'Compressing...';
+
+    const mime = currentMode === 'target'
+      ? document.getElementById('targetFormat').value
+      : document.getElementById('manualFormat').value;
+
+    let width = loadedImg.naturalWidth;
+    let height = loadedImg.naturalHeight;
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+
+    let finalBlob = null;
+
+    if (currentMode === 'quality') {
+      const q = parseInt(document.getElementById('qualitySlider').value, 10) / 100;
+      canvas.width = width;
+      canvas.height = height;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(loadedImg, 0, 0, width, height);
+      finalBlob = await canvasToBlobAsync(canvas, mime, q);
+    } else {
+      const targetKB = Math.max(2, parseFloat(document.getElementById('targetKbInput').value) || 50);
+      const targetBytes = targetKB * 1024;
+
+      // Try binary search on quality; scale dimensions gently if even min quality exceeds tiny target KB
+      for (let scaleAttempt = 0; scaleAttempt < 6; scaleAttempt++) {
+        canvas.width = Math.round(width);
+        canvas.height = Math.round(height);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(loadedImg, 0, 0, canvas.width, canvas.height);
+
+        let minQ = 0.05;
+        let maxQ = 0.98;
+        let bestBlob = null;
+
+        for (let i = 0; i < 8; i++) {
+          const midQ = (minQ + maxQ) / 2;
+          const blob = await canvasToBlobAsync(canvas, mime, midQ);
+          if (blob.size <= targetBytes) {
+            bestBlob = blob;
+            minQ = midQ;
+          } else {
+            maxQ = midQ;
+          }
+        }
+
+        if (bestBlob) {
+          finalBlob = bestBlob;
+          break;
+        }
+        // Reduce dimensions by 25% if target KB is very small (e.g., 5KB or 10KB)
+        width *= 0.75;
+        height *= 0.75;
+      }
+
+      if (!finalBlob) {
+        finalBlob = await canvasToBlobAsync(canvas, mime, 0.05);
+      }
+    }
+
+    if (compUrl) URL.revokeObjectURL(compUrl);
+    compUrl = URL.createObjectURL(finalBlob);
+
+    const ext = mime === 'image/webp' ? 'webp' : 'jpg';
+    const baseName = origFile.name.replace(/\.[^/.]+$/, '');
+    const dlLink = document.getElementById('downloadLink');
+    dlLink.href = compUrl;
+    dlLink.download = `${baseName}-fastimgtools.${ext}`;
+
+    document.getElementById('compPreview').src = compUrl;
+    document.getElementById('compMeta').textContent = `Size: ${formatBytes(finalBlob.size)} | ${canvas.width} × ${canvas.height} px`;
+
+    const savedPercent = Math.round((1 - finalBlob.size / origFile.size) * 100);
+    const badge = document.getElementById('savedBadge');
+    if (savedPercent > 0) {
+      badge.textContent = `${savedPercent}% Smaller`;
+      badge.style.display = 'inline-block';
+    } else {
+      badge.style.display = 'none';
+    }
+
+    statusEl.textContent = `Done! Compressed to ${formatBytes(finalBlob.size)}.`;
+  }
+</script>
+
+</body>
+</html>
