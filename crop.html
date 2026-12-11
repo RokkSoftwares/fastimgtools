@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1059446722920706"
-     crossorigin="anonymous"></script>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crop Image & Perspective Document Scanner Online | FastImgTools</title>
-  <meta name="description" content="Free online image cropper and 4-corner perspective document scanner. Crop photos in custom ratios, circle crop, or straighten tilted documents in your browser." />
+  <title>Crop Image (1:1, 9:16, 16:9), Social Media Resizer & Document Scanner | FastImgTools</title>
+  <meta name="description" content="Free online image cropper with 9:16, 16:9, 1:1, 4:5 aspect ratios, social media size presets (Instagram, YouTube, Facebook, X, LinkedIn), circle crop, and 4-corner perspective document scanner." />
   <link rel="canonical" href="https://fastimgtools.in/crop.html" />
   <meta property="og:site_name" content="FastImgTools" />
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1059446722920706"
+       crossorigin="anonymous"></script>
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
@@ -47,14 +48,19 @@
     .tab-btn.active { background: #0b3c7d; color: #fff; border-color: #0b3c7d; }
 
     .control-card { background: #f8fafd; border: 1px solid #dce3ec; border-radius: 7px; padding: 14px 16px; margin-bottom: 16px; }
-    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 12px; }
     .pill-row span.lbl { font-size: 13px; font-weight: 700; color: #0b3c7d; margin-right: 4px; }
-    .pill { padding: 5px 12px; font-size: 12.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 20px; cursor: pointer; color: #334155; font-weight: 600; }
+    .pill { padding: 5px 11px; font-size: 12.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 20px; cursor: pointer; color: #334155; font-weight: 600; }
     .pill:hover, .pill.active { background: #0b3c7d; color: #fff; border-color: #0b3c7d; }
 
-    .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+    .social-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+    .social-row label { font-size: 13px; font-weight: 700; color: #0b3c7d; }
+    .social-row select { padding: 7px 11px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 13.5px; background: #fff; min-width: 240px; max-width: 100%; font-weight: 500; }
+    .social-badge { display: none; font-size: 12px; font-weight: 700; background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 12px; }
+
+    .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
     .action-row select { padding: 7px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 13.5px; background: #fff; }
-    .action-btn { background: #0b3c7d; color: #fff; border: none; padding: 9px 20px; border-radius: 5px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .action-btn { background: #0b3c7d; color: #fff; border: none; padding: 9px 18px; border-radius: 5px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .action-btn:hover { background: #082d5e; }
     .helper-tip { font-size: 12.5px; color: #475569; margin-top: 8px; }
 
@@ -122,9 +128,9 @@
 
 <div class="main-wrap">
   <main class="content-box">
-    <div class="breadcrumb"><a href="index.html">Home</a> › Crop & Perspective Scanner</div>
-    <h1 id="pageTitle">Crop Image & 4-Corner Perspective Document Scanner</h1>
-    <p class="subtitle">Crop photos in custom aspect ratios, circle shapes, or straighten tilted documents and ID cards directly in your browser.</p>
+    <div class="breadcrumb"><a href="index.html">Home</a> › Crop, Social Media Sizes & Perspective Scanner</div>
+    <h1 id="pageTitle">Crop Image (9:16, 16:9, 1:1), Social Media Sizes & Document Scanner</h1>
+    <p class="subtitle">Crop photos in 9:16 Reels/Shorts, 16:9 YouTube, Instagram, Facebook & X sizes, circle crop, or straighten tilted documents in your browser.</p>
 
     <!-- Upload Area -->
     <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
@@ -136,25 +142,62 @@
     <!-- Workspace -->
     <div class="workspace" id="workspace">
       <div class="mode-tabs">
-        <button class="tab-btn active" id="tabNormal" onclick="switchCropMode('normal')">Normal & Ratio Crop</button>
+        <button class="tab-btn active" id="tabNormal" onclick="switchCropMode('normal')">Normal & Social Media Crop</button>
         <button class="tab-btn" id="tabPerspective" onclick="switchCropMode('perspective')">4-Corner Perspective Document Scan</button>
       </div>
 
       <!-- Normal Crop Controls -->
       <div class="control-card" id="normalControls">
-        <div class="pill-row">
+        <div class="pill-row" id="ratioPills">
           <span class="lbl">Aspect Ratio:</span>
           <span class="pill active" onclick="setAspectRatio(0, false, this)">Freehand</span>
           <span class="pill" onclick="setAspectRatio(1, false, this)">1:1 (Square)</span>
+          <span class="pill" onclick="setAspectRatio(9/16, false, this)">9:16 (Reels / Shorts)</span>
+          <span class="pill" onclick="setAspectRatio(16/9, false, this)">16:9 (YouTube)</span>
+          <span class="pill" onclick="setAspectRatio(4/5, false, this)">4:5 (Insta Portrait)</span>
           <span class="pill" onclick="setAspectRatio(3.5/4.5, false, this)">3.5:4.5 (Passport)</span>
           <span class="pill" onclick="setAspectRatio(4/3, false, this)">4:3</span>
-          <span class="pill" onclick="setAspectRatio(16/9, false, this)">16:9</span>
           <span class="pill" onclick="setAspectRatio(1, true, this)">Circle Crop</span>
         </div>
+
+        <div class="social-row">
+          <label for="socialSelect">Social Media Size:</label>
+          <select id="socialSelect" onchange="applySocialPreset(this.value)">
+            <option value="">-- Custom / Native Aspect Ratio --</option>
+            <optgroup label="Instagram">
+              <option value="ig_square">Instagram Post Square (1:1 — 1080×1080)</option>
+              <option value="ig_portrait">Instagram Post Portrait (4:5 — 1080×1350)</option>
+              <option value="ig_story">Instagram Story / Reels (9:16 — 1080×1920)</option>
+            </optgroup>
+            <optgroup label="YouTube">
+              <option value="yt_thumb">YouTube Thumbnail (16:9 — 1280×720)</option>
+              <option value="yt_shorts">YouTube Shorts (9:16 — 1080×1920)</option>
+              <option value="yt_banner">YouTube Channel Banner (16:9 — 2560×1440)</option>
+            </optgroup>
+            <optgroup label="Facebook">
+              <option value="fb_post">Facebook Shared Post (1200×630)</option>
+              <option value="fb_cover">Facebook Page Cover (820×312)</option>
+              <option value="fb_story">Facebook Story (9:16 — 1080×1920)</option>
+            </optgroup>
+            <optgroup label="X (Twitter)">
+              <option value="x_post">X / Twitter Post (16:9 — 1200×675)</option>
+              <option value="x_header">X / Twitter Header (3:1 — 1500×500)</option>
+            </optgroup>
+            <optgroup label="LinkedIn, WhatsApp & Pinterest">
+              <option value="li_post">LinkedIn Post (1200×627)</option>
+              <option value="li_banner">LinkedIn Banner (4:1 — 1584×396)</option>
+              <option value="wa_dp">WhatsApp DP / Profile (1:1 — 500×500)</option>
+              <option value="pin_pin">Pinterest Pin (2:3 — 1000×1500)</option>
+            </optgroup>
+          </select>
+          <span class="social-badge" id="socialBadge"></span>
+        </div>
+
         <div class="action-row">
           <select id="normalFormat" onchange="applyCrop()">
             <option value="image/jpeg">JPG / JPEG</option>
             <option value="image/png">PNG (Required for Circle Transparency)</option>
+            <option value="image/webp">WebP</option>
           </select>
           <button type="button" class="action-btn" onclick="applyCrop()">Crop Image Now</button>
           <button type="button" class="reset-btn" style="padding:8px 14px;" onclick="resetSelection()">Reset Box</button>
@@ -207,21 +250,22 @@
 
     <!-- SEO Guide & FAQs -->
     <div class="seo-section">
-      <h2>How to Straighten a Tilted Document or Crop Photos Online?</h2>
+      <h2>How to Crop Photos for YouTube, Instagram, Reels & Documents?</h2>
       <ol>
         <li>Click <strong>Select Photo or Document</strong> and upload your image.</li>
-        <li>For standard photos, stay on <strong>Normal & Ratio Crop</strong>, drag the handles to frame your subject (or pick <strong>1:1</strong>, <strong>3.5:4.5</strong>, or <strong>Circle Crop</strong>), and click <strong>Crop Image Now</strong>.</li>
-        <li>For tilted bills, certificates, or ID cards, switch to <strong>4-Corner Perspective Document Scan</strong>, place the 4 corner handles on the edges of the paper, choose <strong>Crisp Document</strong> or <strong>B&W Scan</strong>, and download your flat scanned image.</li>
+        <li>Choose an aspect ratio like <strong>9:16 (Reels / Shorts)</strong>, <strong>16:9 (YouTube)</strong>, <strong>1:1</strong>, or pick an exact platform from the <strong>Social Media Size</strong> dropdown.</li>
+        <li>Drag the crop frame to position your subject perfectly and click <strong>Download Result</strong>.</li>
+        <li>For tilted bills, certificates, or ID cards, switch to <strong>4-Corner Perspective Document Scan</strong>, align the 4 corner circles, and download your flat scan.</li>
       </ol>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-item">
-        <strong>What is 4-Corner Perspective Crop?</strong>
-        When you take a photo of a document from an angle with your phone camera, the rectangle looks tilted (trapezoid). Perspective crop uses 2D projective transformation to warp those 4 corners back into a flat, straight rectangle just like a flatbed scanner.
+        <strong>What is the difference between selecting 9:16 Aspect Ratio vs Instagram Story / YouTube Shorts preset?</strong>
+        Selecting the <strong>9:16</strong> pill locks the 9:16 vertical ratio while keeping your photo's original high pixel resolution. Selecting <strong>Instagram Story / Reels (1080×1920)</strong> or <strong>YouTube Thumbnail (1280×720)</strong> from the Social Media dropdown both locks the ratio and exports the image at that platform's exact recommended pixel dimensions.
       </div>
       <div class="faq-item">
-        <strong>How do I save a circular profile picture with a transparent background?</strong>
-        Click the <strong>Circle Crop</strong> preset button — the tool automatically switches output format to <strong>PNG</strong> so the corners outside the circle stay transparent.
+        <strong>What is 4-Corner Perspective Crop?</strong>
+        When you take a photo of a document from an angle with your phone camera, the rectangle looks tilted. Perspective crop warps those 4 corners back into a flat, straight rectangle just like a flatbed scanner.
       </div>
     </div>
   </main>
@@ -230,10 +274,11 @@
     <div class="sidebar-card">
       <h3>Crop & Scan Shortcuts</h3>
       <ul class="sidebar-list">
-        <li><a href="crop.html">Normal & Aspect Ratio Crop</a></li>
+        <li><a href="crop.html">Normal & Social Media Crop</a></li>
+        <li><a href="crop.html?ratio=9:16">Crop 9:16 (Reels & Shorts)</a></li>
+        <li><a href="crop.html?ratio=16:9">Crop 16:9 (YouTube Thumbnail)</a></li>
         <li><a href="crop.html?mode=perspective">4-Corner Document Scanner</a></li>
         <li><a href="passport.html">Passport Photo Maker (3.5×4.5 cm)</a></li>
-        <li><a href="compress.html?kb=100">Compress Scanned Doc to 100KB</a></li>
         <li><a href="pdf.html">Convert Scanned Images to PDF</a></li>
       </ul>
     </div>
@@ -296,7 +341,26 @@
   let cropMode = 'normal'; // 'normal' or 'perspective'
   let lockedAspect = 0;    // 0 = freehand
   let isCircleCrop = false;
+  let targetOutputSize = null; // { w, h } when a social media size preset is chosen
   let scanFilter = 'none'; // 'none', 'contrast', 'bw'
+
+  const SOCIAL_PRESETS = {
+    ig_square:   { w: 1080, h: 1080, label: 'Instagram Square (1080×1080 px)' },
+    ig_portrait: { w: 1080, h: 1350, label: 'Instagram Portrait (1080×1350 px)' },
+    ig_story:    { w: 1080, h: 1920, label: 'Instagram Story/Reels (1080×1920 px)' },
+    yt_thumb:    { w: 1280, h: 720,  label: 'YouTube Thumbnail (1280×720 px)' },
+    yt_shorts:   { w: 1080, h: 1920, label: 'YouTube Shorts (1080×1920 px)' },
+    yt_banner:   { w: 2560, h: 1440, label: 'YouTube Banner (2560×1440 px)' },
+    fb_post:     { w: 1200, h: 630,  label: 'Facebook Post (1200×630 px)' },
+    fb_cover:    { w: 820,  h: 312,  label: 'Facebook Cover (820×312 px)' },
+    fb_story:    { w: 1080, h: 1920, label: 'Facebook Story (1080×1920 px)' },
+    x_post:      { w: 1200, h: 675,  label: 'X / Twitter Post (1200×675 px)' },
+    x_header:    { w: 1500, h: 500,  label: 'X / Twitter Header (1500×500 px)' },
+    li_post:     { w: 1200, h: 627,  label: 'LinkedIn Post (1200×627 px)' },
+    li_banner:   { w: 1584, h: 396,  label: 'LinkedIn Banner (1584×396 px)' },
+    wa_dp:       { w: 500,  h: 500,  label: 'WhatsApp DP (500×500 px)' },
+    pin_pin:     { w: 1000, h: 1500, label: 'Pinterest Pin (1000×1500 px)' }
+  };
 
   const canvas = document.getElementById('editorCanvas');
   const ctx = canvas.getContext('2d');
@@ -317,6 +381,12 @@
       document.getElementById('pageTitle').textContent = '4-Corner Perspective Document Scanner Online';
       document.title = '4-Corner Perspective Document Scanner Online | FastImgTools';
       switchCropMode('perspective');
+    } else if (params.get('ratio') === '9:16') {
+      const pill = Array.from(document.querySelectorAll('#ratioPills .pill')).find(p => p.textContent.includes('9:16'));
+      setAspectRatio(9 / 16, false, pill);
+    } else if (params.get('ratio') === '16:9') {
+      const pill = Array.from(document.querySelectorAll('#ratioPills .pill')).find(p => p.textContent.includes('16:9'));
+      setAspectRatio(16 / 9, false, pill);
     }
   });
 
@@ -336,10 +406,34 @@
     }
   }
 
+  function fitRectToRatio(ratio) {
+    if (!loadedImg || ratio <= 0) return;
+    const cx = rect.x + rect.w / 2;
+    const cy = rect.y + rect.h / 2;
+    let newW = rect.w;
+    let newH = newW / ratio;
+    if (newH > loadedImg.naturalHeight * 0.85) {
+      newH = loadedImg.naturalHeight * 0.85;
+      newW = newH * ratio;
+    }
+    if (newW > loadedImg.naturalWidth * 0.85) {
+      newW = loadedImg.naturalWidth * 0.85;
+      newH = newW / ratio;
+    }
+    rect.w = newW;
+    rect.h = newH;
+    rect.x = Math.max(0, Math.min(loadedImg.naturalWidth - newW, cx - newW / 2));
+    rect.y = Math.max(0, Math.min(loadedImg.naturalHeight - newH, cy - newH / 2));
+  }
+
   function setAspectRatio(ratio, circle, el) {
     lockedAspect = ratio;
     isCircleCrop = circle;
-    document.querySelectorAll('#normalControls .pill').forEach(p => p.classList.remove('active'));
+    targetOutputSize = null;
+    document.getElementById('socialSelect').value = '';
+    document.getElementById('socialBadge').style.display = 'none';
+
+    document.querySelectorAll('#ratioPills .pill').forEach(p => p.classList.remove('active'));
     if (el) el.classList.add('active');
 
     if (circle) {
@@ -347,24 +441,34 @@
     }
 
     if (loadedImg && ratio > 0) {
-      const cx = rect.x + rect.w / 2;
-      const cy = rect.y + rect.h / 2;
-      let newW = rect.w;
-      let newH = newW / ratio;
-      if (newH > loadedImg.naturalHeight * 0.9) {
-        newH = loadedImg.naturalHeight * 0.8;
-        newW = newH * ratio;
-      }
-      if (newW > loadedImg.naturalWidth * 0.9) {
-        newW = loadedImg.naturalWidth * 0.8;
-        newH = newW / ratio;
-      }
-      rect.w = newW;
-      rect.h = newH;
-      rect.x = Math.max(0, Math.min(loadedImg.naturalWidth - newW, cx - newW / 2));
-      rect.y = Math.max(0, Math.min(loadedImg.naturalHeight - newH, cy - newH / 2));
+      fitRectToRatio(ratio);
     }
     if (loadedImg) {
+      drawEditor();
+      applyCrop();
+    }
+  }
+
+  function applySocialPreset(key) {
+    const badge = document.getElementById('socialBadge');
+    if (!key || !SOCIAL_PRESETS[key]) {
+      targetOutputSize = null;
+      badge.style.display = 'none';
+      if (loadedImg) applyCrop();
+      return;
+    }
+
+    const preset = SOCIAL_PRESETS[key];
+    lockedAspect = preset.w / preset.h;
+    isCircleCrop = false;
+    targetOutputSize = { w: preset.w, h: preset.h };
+
+    document.querySelectorAll('#ratioPills .pill').forEach(p => p.classList.remove('active'));
+    badge.textContent = `Output: ${preset.label}`;
+    badge.style.display = 'inline-block';
+
+    if (loadedImg) {
+      fitRectToRatio(lockedAspect);
       drawEditor();
       applyCrop();
     }
@@ -435,8 +539,12 @@
     if (lockedAspect > 0) {
       rh = rw / lockedAspect;
       if (rh > H * 0.85) {
-        rh = H * 0.8;
+        rh = H * 0.85;
         rw = rh * lockedAspect;
+      }
+      if (rw > W * 0.85) {
+        rw = W * 0.85;
+        rh = rw / lockedAspect;
       }
     }
     rect = { x: (W - rw) / 2, y: (H - rh) / 2, w: rw, h: rh };
@@ -646,10 +754,26 @@
         }
 
         if (lockedAspect > 0) {
-          nh = nw / lockedAspect;
-          if (ny + nh > H) {
-            nh = H - ny;
+          if (activeHandle === 'n' || activeHandle === 's') {
             nw = nh * lockedAspect;
+            nx = rectStart.x + (rectStart.w - nw) / 2;
+            if (nx < 0) { nx = 0; nw = Math.min(W, nh * lockedAspect); nh = nw / lockedAspect; }
+            if (nx + nw > W) { nw = W - nx; nh = nw / lockedAspect; }
+          } else {
+            nh = nw / lockedAspect;
+            if (activeHandle.includes('n')) {
+              ny = rectStart.y + (rectStart.h - nh);
+              if (ny < 0) {
+                ny = 0;
+                nh = rectStart.y + rectStart.h;
+                nw = nh * lockedAspect;
+                if (activeHandle.includes('w')) nx = rectStart.x + (rectStart.w - nw);
+              }
+            } else if (ny + nh > H) {
+              nh = H - ny;
+              nw = nh * lockedAspect;
+              if (activeHandle.includes('w')) nx = rectStart.x + (rectStart.w - nw);
+            }
           }
         }
         rect = { x: nx, y: ny, w: nw, h: nh };
@@ -686,7 +810,6 @@
     let outW = Math.max(20, Math.round(Math.max(topW, botW)));
     let outH = Math.max(20, Math.round(Math.max(leftH, rightH)));
 
-    // Cap max dimension at 2200px for instant browser speed
     const maxDim = 2200;
     if (outW > maxDim || outH > maxDim) {
       const s = maxDim / Math.max(outW, outH);
@@ -710,7 +833,6 @@
     const dstImgData = dCtx.createImageData(outW, outH);
     const dstData = dstImgData.data;
 
-    // 2D Projective Homography: Unit square (0,0)-(1,1) -> Quad [p0, p1, p2, p3]
     const dx1 = p1.x - p2.x, dy1 = p1.y - p2.y;
     const dx2 = p3.x - p2.x, dy2 = p3.y - p2.y;
     const sx = p0.x - p1.x + p2.x - p3.x;
@@ -772,12 +894,14 @@
 
     if (cropMode === 'normal') {
       mime = document.getElementById('normalFormat').value;
-      const cw = Math.max(10, Math.round(rect.w));
-      const ch = Math.max(10, Math.round(rect.h));
+      const cw = targetOutputSize ? targetOutputSize.w : Math.max(10, Math.round(rect.w));
+      const ch = targetOutputSize ? targetOutputSize.h : Math.max(10, Math.round(rect.h));
       outCanvas = document.createElement('canvas');
       outCanvas.width = cw;
       outCanvas.height = ch;
       const oCtx = outCanvas.getContext('2d');
+      oCtx.imageSmoothingEnabled = true;
+      oCtx.imageSmoothingQuality = 'high';
 
       if (isCircleCrop) {
         oCtx.beginPath();
@@ -798,13 +922,13 @@
       if (outUrl) URL.revokeObjectURL(outUrl);
       outUrl = URL.createObjectURL(blob);
 
-      const ext = mime === 'image/png' ? 'png' : 'jpg';
+      const ext = mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
       const baseName = origFile.name.replace(/\.[^/.]+$/, '');
       const dlLink = document.getElementById('downloadLink');
       dlLink.href = outUrl;
       dlLink.download = cropMode === 'perspective'
         ? `${baseName}-scanned.${ext}`
-        : `${baseName}-cropped.${ext}`;
+        : `${baseName}-${outCanvas.width}x${outCanvas.height}.${ext}`;
 
       document.getElementById('resultPreview').src = outUrl;
       document.getElementById('resultMeta').textContent = `${outCanvas.width} × ${outCanvas.height} px | File Size: ${formatBytes(blob.size)}`;
