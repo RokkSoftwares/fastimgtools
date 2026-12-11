@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Format Converter Online - JPG, PNG, WebP & Favicon ICO | FastImgTools</title>
+  <meta name="description" content="Free online image converter to convert JPG, PNG, WebP, BMP, GIF, and generate website Favicon (.ico) files directly in your browser. Fast, batch-ready & 100% private." />
+  <link rel="canonical" href="https://fastimgtools.in/convert.html" />
+  <meta property="og:site_name" content="FastImgTools" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: #f4f6f9; color: #222; line-height: 1.5; }
+
+    /* Navbar */
+    header { background: #0b3c7d; color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1240px; margin: auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo span { background: #fff; color: #0b3c7d; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 16px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a { color: #e6eef8; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover, nav a.active { color: #fff; text-decoration: underline; }
+
+    /* Main Layout */
+    .main-wrap { max-width: 1240px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 290px; gap: 22px; }
+    @media (max-width: 920px) { .main-wrap { grid-template-columns: 1fr; } }
+
+    .content-box { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 22px; }
+    .breadcrumb { font-size: 13px; color: #64748b; margin-bottom: 10px; }
+    .breadcrumb a { color: #0b3c7d; text-decoration: none; }
+    h1 { font-size: 23px; color: #111; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #555; margin-bottom: 18px; }
+
+    /* Upload Area */
+    .upload-area { border: 2px dashed #93b0d6; background: #f8fbff; border-radius: 8px; padding: 32px 16px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .upload-area:hover, .upload-area.dragover { border-color: #0b3c7d; background: #eef5ff; }
+    .upload-btn { display: inline-block; background: #0b3c7d; color: #fff; padding: 11px 24px; border-radius: 6px; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .upload-hint { font-size: 13px; color: #64748b; }
+    #fileInput { display: none; }
+
+    /* Workspace */
+    .workspace { display: none; margin-top: 20px; }
+    .control-card { background: #f8fafd; border: 1px solid #dce3ec; border-radius: 7px; padding: 16px; margin-bottom: 18px; }
+
+    .format-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+    .pill { padding: 6px 14px; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 20px; cursor: pointer; color: #334155; font-weight: 600; }
+    .pill:hover, .pill.active { background: #0b3c7d; color: #fff; border-color: #0b3c7d; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: end; }
+    @media (max-width: 680px) { .options-grid { grid-template-columns: 1fr; } }
+    .field-group label { display: block; font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 4px; }
+    .field-group select, .field-group input[type="color"] {
+      width: 100%; padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 14px; background: #fff;
+    }
+    .field-group input[type="color"] { height: 38px; padding: 2px 5px; cursor: pointer; }
+    .field-group input[type="range"] { width: 100%; accent-color: #0b3c7d; }
+
+    /* Results List */
+    .results-list { display: flex; flex-direction: column; gap: 12px; }
+    .result-item {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1px solid #dce3ec; border-radius: 7px; padding: 12px 14px; background: #fff;
+    }
+    .item-left { display: flex; align-items: center; gap: 12px; min-width: 220px; flex: 1; }
+    .item-thumb { width: 56px; height: 56px; object-fit: contain; border-radius: 5px; border: 1px solid #cbd5e1; background: #f1f5f9; flex-shrink: 0; }
+    .item-info { overflow: hidden; }
+    .item-name { font-size: 14px; font-weight: 700; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px; }
+    .item-meta { font-size: 12.5px; color: #475569; margin-top: 2px; }
+    .badge-fmt { display: inline-block; padding: 2px 8px; background: #dbeafe; color: #1e40af; font-weight: 700; font-size: 11.5px; border-radius: 10px; margin-left: 6px; }
+
+    .item-actions { display: flex; align-items: center; gap: 8px; }
+    .dl-btn { background: #15803d; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 5px; font-size: 13.5px; font-weight: 700; display: inline-block; }
+    .dl-btn:hover { background: #166534; }
+
+    .bottom-bar { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .add-more-btn { background: #0b3c7d; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .clear-btn { background: #e2e8f0; color: #1e293b; border: none; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+    /* SEO & Guide Section */
+    .seo-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e5ebf2; font-size: 14px; color: #334155; }
+    .seo-section h2 { font-size: 17px; color: #111; margin: 14px 0 8px; }
+    .seo-section ol { margin-left: 20px; margin-bottom: 12px; }
+    .seo-section li { margin-bottom: 6px; }
+    .faq-item { background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+    .faq-item strong { display: block; color: #0b3c7d; margin-bottom: 4px; }
+
+    /* Sidebar */
+    .sidebar-card { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .sidebar-card h3 { font-size: 15px; color: #0b3c7d; margin-bottom: 10px; border-bottom: 1px solid #e5ebf2; padding-bottom: 6px; }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li { margin-bottom: 7px; }
+    .sidebar-list a { text-decoration: none; color: #334155; font-size: 13.5px; display: block; padding: 5px 8px; border-radius: 4px; background: #f8fafd; }
+    .sidebar-list a:hover { background: #e8f0fe; color: #0b3c7d; font-weight: 600; }
+
+    /* Footer */
+    footer { background: #0b3c7d; color: #e2e8f0; margin-top: 36px; padding: 28px 16px 18px; }
+    .footer-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    footer h4 { color: #fff; font-size: 15px; margin-bottom: 10px; }
+    footer p, footer a { font-size: 13px; color: #cbd5e1; text-decoration: none; line-height: 1.7; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    footer ul { list-style: none; }
+    .copyright { max-width: 1240px; margin: 20px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); text-align: center; font-size: 12.5px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span>FIT</span> FastImgTools</a>
+    <nav>
+      <a href="compress.html">Compress Image</a>
+      <a href="resize.html">Resize Pixel</a>
+      <a href="passport.html">Passport Photo</a>
+      <a href="crop.html">Crop & Scan</a>
+      <a href="convert.html" class="active">Convert</a>
+      <a href="edit.html">Edit</a>
+      <a href="pdf.html">PDF Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="main-wrap">
+  <main class="content-box">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Image Format Converter</div>
+    <h1 id="pageTitle">Online Image Format Converter (JPG, PNG, WebP & ICO)</h1>
+    <p class="subtitle" id="pageSubtitle">Convert single or multiple images between JPG, PNG, WebP, and Favicon (.ico) formats instantly in your browser.</p>
+
+    <!-- Upload Area -->
+    <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-btn">+ Select Images to Convert</div>
+      <p class="upload-hint">or drag & drop multiple JPG, PNG, WebP, GIF, BMP, or SVG files here (100% browser-based)</p>
+      <input type="file" id="fileInput" accept="image/*" multiple />
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace" id="workspace">
+      <div class="control-card">
+        <div class="format-pills" id="formatPills">
+          <span class="pill active" data-fmt="jpg" onclick="selectTargetFormat('jpg', this)">Convert to JPG</span>
+          <span class="pill" data-fmt="png" onclick="selectTargetFormat('png', this)">Convert to PNG</span>
+          <span class="pill" data-fmt="webp" onclick="selectTargetFormat('webp', this)">Convert to WebP</span>
+          <span class="pill" data-fmt="ico" onclick="selectTargetFormat('ico', this)">Favicon (.ICO)</span>
+        </div>
+
+        <div class="options-grid">
+          <div class="field-group" id="qualityGroup">
+            <label for="qualitySlider">Output Quality: <span id="qualityVal">92</span>%</label>
+            <input type="range" id="qualitySlider" min="10" max="100" value="92" oninput="document.getElementById('qualityVal').textContent=this.value" onchange="convertAllFiles()" />
+          </div>
+
+          <div class="field-group" id="bgGroup">
+            <label for="bgColor">Background Fill (Transparent → JPG)</label>
+            <input type="color" id="bgColor" value="#ffffff" onchange="convertAllFiles()" />
+          </div>
+
+          <div class="field-group" id="icoSizeGroup" style="display:none;">
+            <label for="icoSize">Favicon Dimensions</label>
+            <select id="icoSize" onchange="convertAllFiles()">
+              <option value="32" selected>32 × 32 px (Standard Browser Favicon)</option>
+              <option value="16">16 × 16 px (Small Tab Icon)</option>
+              <option value="48">48 × 48 px (Desktop / Shortcut)</option>
+              <option value="64">64 × 64 px (High-DPI Icon)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Converted Items List -->
+      <div class="results-list" id="resultsList"></div>
+
+      <div class="bottom-bar">
+        <button type="button" class="add-more-btn" onclick="document.getElementById('fileInput').click()">+ Add More Images</button>
+        <button type="button" class="clear-btn" onclick="clearAllFiles()">Clear All</button>
+      </div>
+    </div>
+
+    <!-- SEO Guide & FAQs -->
+    <div class="seo-section">
+      <h2>How to Convert Image Formats Online?</h2>
+      <ol>
+        <li>Click <strong>Select Images to Convert</strong> and pick one or multiple photos (PNG, WebP, JPG, BMP, GIF, or SVG).</li>
+        <li>Choose your target format: <strong>JPG</strong> (for government forms and small file sizes), <strong>PNG</strong> (for transparent backgrounds), <strong>WebP</strong> (for fast websites), or <strong>Favicon (.ICO)</strong>.</li>
+        <li>Adjust output quality or background fill color if converting transparent images to JPG.</li>
+        <li>Click <strong>Download</strong> next to any converted file to save it immediately.</li>
+      </ol>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <strong>Why do online exam portals ask for JPG/JPEG instead of WebP or PNG?</strong>
+        Many government and university application forms only accept standard <code>.jpg</code> or <code>.jpeg</code> files. Converting your phone's WebP or screenshot PNG to JPG ensures smooth upload without format errors.
+      </div>
+      <div class="faq-item">
+        <strong>How does the Favicon (.ICO) Generator work?</strong>
+        Upload your square website logo, select <strong>Favicon (.ICO)</strong> and choose <strong>32 × 32 px</strong> (or 48 × 48 px). FastImgTools resizes your logo cleanly and packages it into a valid <code>favicon.ico</code> file ready for your website root folder.
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="sidebar-card">
+      <h3>Popular Conversions</h3>
+      <ul class="sidebar-list">
+        <li><a href="convert.html?to=jpg">Image to JPG Converter</a></li>
+        <li><a href="convert.html?to=png">Image to PNG Converter</a></li>
+        <li><a href="convert.html?from=webp&to=jpg">WEBP to JPG Online</a></li>
+        <li><a href="convert.html?from=webp&to=png">WEBP to PNG Online</a></li>
+        <li><a href="convert.html?from=png&to=jpg">PNG to JPEG Converter</a></li>
+        <li><a href="convert.html?to=webp">Image to WebP Converter</a></li>
+        <li><a href="convert.html?to=ico">Favicon Generator (.ICO)</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>More Image Tools</h3>
+      <ul class="sidebar-list">
+        <li><a href="compress.html">Exact KB Image Compressor</a></li>
+        <li><a href="resize.html">Resize Image (Pixel & CM)</a></li>
+        <li><a href="passport.html">Passport Photo Maker</a></li>
+        <li><a href="pdf.html">Images to PDF Converter</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>FastImgTools</h4>
+      <p>Free, fast, and private online image tools. All processing happens locally inside your browser without uploading files to any server.</p>
+    </div>
+    <div>
+      <h4>Top Tools</h4>
+      <ul>
+        <li><a href="compress.html">Image Compressor</a></li>
+        <li><a href="resize.html">Image Resizer</a></li>
+        <li><a href="passport.html">Passport Photo Maker</a></li>
+        <li><a href="pdf.html">Image to PDF</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Exam Presets</h4>
+      <ul>
+        <li><a href="resize.html?preset=ssc">SSC Photo & Signature</a></li>
+        <li><a href="resize.html?preset=upsc">UPSC Photo Resize</a></li>
+        <li><a href="resize.html?preset=pan">PAN Card Resize</a></li>
+        <li><a href="compress.html?kb=20">20KB Signature Maker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 FastImgTools.in — All Rights Reserved.</div>
+</footer>
+
+<script>
+  let loadedItems = []; // { file, img, outUrl }
+  let targetFmt = 'jpg'; // 'jpg', 'png', 'webp', 'ico'
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const to = (params.get('to') || '').toLowerCase();
+    const from = (params.get('from') || '').toUpperCase();
+
+    if (['jpg', 'jpeg', 'png', 'webp', 'ico'].includes(to)) {
+      const normalized = to === 'jpeg' ? 'jpg' : to;
+      const pill = document.querySelector(`#formatPills .pill[data-fmt="${normalized}"]`);
+      selectTargetFormat(normalized, pill);
+
+      const toLabel = normalized.toUpperCase();
+      if (from) {
+        document.getElementById('pageTitle').textContent = `Convert ${from} to ${toLabel} Online Free`;
+        document.title = `Convert ${from} to ${toLabel} Online Free | FastImgTools`;
+      } else if (normalized === 'ico') {
+        document.getElementById('pageTitle').textContent = 'Favicon Generator (.ICO) Online Free';
+        document.title = 'Favicon Generator (.ICO) Online Free | FastImgTools';
+      } else {
+        document.getElementById('pageTitle').textContent = `Convert Image to ${toLabel} Online Free`;
+        document.title = `Convert Image to ${toLabel} Online Free | FastImgTools`;
+      }
+    }
+  });
+
+  function selectTargetFormat(fmt, el) {
+    targetFmt = fmt;
+    document.querySelectorAll('#formatPills .pill').forEach(p => p.classList.remove('active'));
+    if (el) el.classList.add('active');
+
+    document.getElementById('qualityGroup').style.display = (fmt === 'jpg' || fmt === 'webp') ? 'block' : 'none';
+    document.getElementById('bgGroup').style.display = fmt === 'jpg' ? 'block' : 'none';
+    document.getElementById('icoSizeGroup').style.display = fmt === 'ico' ? 'block' : 'none';
+
+    if (loadedItems.length > 0) convertAllFiles();
+  }
+
+  // Drag & Drop
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      handleFiles(e.dataTransfer.files);
+    }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    if (e.target.files && e.target.files.length > 0) {
+      handleFiles(e.target.files);
+      e.target.value = '';
+    }
+  });
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    const kb = bytes / 1024;
+    return kb < 1024 ? kb.toFixed(1) + ' KB' : (kb / 1024).toFixed(2) + ' MB';
+  }
+
+  function loadImageFromFile(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Invalid image'));
+      };
+      img.src = url;
+    });
+  }
+
+  async function handleFiles(fileList) {
+    const validFiles = Array.from(fileList).filter(f => f.type.startsWith('image/')).slice(0, 20);
+    if (validFiles.length === 0) {
+      alert('Please select valid image files (JPG, PNG, WebP, GIF, BMP, or SVG).');
+      return;
+    }
+
+    for (const file of validFiles) {
+      try {
+        const img = await loadImageFromFile(file);
+        loadedItems.push({ file, img, outUrl: null });
+      } catch (err) {
+        console.warn('Skipped unreadable file:', file.name);
+      }
+    }
+
+    if (loadedItems.length > 0) {
+      document.getElementById('workspace').style.display = 'block';
+      convertAllFiles();
+    }
+  }
+
+  function clearAllFiles() {
+    loadedItems.forEach(item => {
+      if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+    });
+    loadedItems = [];
+    document.getElementById('resultsList').innerHTML = '';
+    document.getElementById('workspace').style.display = 'none';
+  }
+
+  // Build valid binary .ICO file wrapping a PNG image
+  async function createIcoBlob(img, size) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, size, size);
+
+    const pngBlob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    const pngBuffer = await pngBlob.arrayBuffer();
+    const pngBytes = new Uint8Array(pngBuffer);
+
+    const icoSize = 22 + pngBytes.length;
+    const buffer = new ArrayBuffer(icoSize);
+    const view = new DataView(buffer);
+
+    // ICONDIR (6 bytes)
+    view.setUint16(0, 0, true); // Reserved = 0
+    view.setUint16(2, 1, true); // Type = 1 (ICO)
+    view.setUint16(4, 1, true); // Count = 1 image
+
+    // ICONDIRENTRY (16 bytes)
+    view.setUint8(6, size >= 256 ? 0 : size);  // Width
+    view.setUint8(7, size >= 256 ? 0 : size);  // Height
+    view.setUint8(8, 0);                       // Color palette = 0
+    view.setUint8(9, 0);                       // Reserved = 0
+    view.setUint16(10, 1, true);               // Color planes = 1
+    view.setUint16(12, 32, true);              // Bits per pixel = 32
+    view.setUint32(14, pngBytes.length, true); // Image size in bytes
+    view.setUint32(18, 22, true);              // Offset to image data (6 + 16)
+
+    new Uint8Array(buffer, 22).set(pngBytes);
+    return new Blob([buffer], { type: 'image/x-icon' });
+  }
+
+  async function convertSingleItem(item) {
+    const { file, img } = item;
+    const quality = parseInt(document.getElementById('qualitySlider').value, 10) / 100;
+    const bgColor = document.getElementById('bgColor').value;
+    const icoSize = parseInt(document.getElementById('icoSize').value, 10) || 32;
+
+    let blob;
+    let outW = img.naturalWidth;
+    let outH = img.naturalHeight;
+
+    if (targetFmt === 'ico') {
+      outW = icoSize;
+      outH = icoSize;
+      blob = await createIcoBlob(img, icoSize);
+    } else {
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+
+      if (targetFmt === 'jpg') {
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, outW, outH);
+      }
+      ctx.drawImage(img, 0, 0, outW, outH);
+
+      const mime = targetFmt === 'png' ? 'image/png' : (targetFmt === 'webp' ? 'image/webp' : 'image/jpeg');
+      blob = await new Promise(res => canvas.toBlob(res, mime, quality));
+    }
+
+    if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+    item.outUrl = URL.createObjectURL(blob);
+
+    const baseName = file.name.replace(/\.[^/.]+$/, '');
+    const outName = targetFmt === 'ico' ? `${baseName}-favicon.ico` : `${baseName}.${targetFmt}`;
+
+    return {
+      origName: file.name,
+      origSize: formatBytes(file.size),
+      outName,
+      outSize: formatBytes(blob.size),
+      dims: `${outW} × ${outH} px`,
+      url: item.outUrl,
+      fmtLabel: targetFmt.toUpperCase()
+    };
+  }
+
+  async function convertAllFiles() {
+    const listEl = document.getElementById('resultsList');
+    listEl.innerHTML = '';
+
+    for (const item of loadedItems) {
+      const res = await convertSingleItem(item);
+      const row = document.createElement('div');
+      row.className = 'result-item';
+      row.innerHTML = `
+        <div class="item-left">
+          <img class="item-thumb" src="${res.url}" alt="Preview" />
+          <div class="item-info">
+            <div class="item-name" title="${res.outName}">${res.outName} <span class="badge-fmt">${res.fmtLabel}</span></div>
+            <div class="item-meta">${res.dims} • Original: ${res.origSize} → <strong>${res.outSize}</strong></div>
+          </div>
+        </div>
+        <div class="item-actions">
+          <a href="${res.url}" download="${res.outName}" class="dl-btn">Download ${res.fmtLabel}</a>
+        </div>
+      `;
+      listEl.appendChild(row);
+    }
+  }
+</script>
+
+</body>
+</html>
