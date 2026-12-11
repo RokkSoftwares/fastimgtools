@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Image & Perspective Document Scanner Online | FastImgTools</title>
+  <meta name="description" content="Free online image cropper and 4-corner perspective document scanner. Crop photos in custom ratios, circle crop, or straighten tilted documents in your browser." />
+  <link rel="canonical" href="https://fastimgtools.in/crop.html" />
+  <meta property="og:site_name" content="FastImgTools" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: #f4f6f9; color: #222; line-height: 1.5; }
+
+    /* Navbar */
+    header { background: #0b3c7d; color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1240px; margin: auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo span { background: #fff; color: #0b3c7d; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 16px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a { color: #e6eef8; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover, nav a.active { color: #fff; text-decoration: underline; }
+
+    /* Main Layout */
+    .main-wrap { max-width: 1240px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 290px; gap: 22px; }
+    @media (max-width: 920px) { .main-wrap { grid-template-columns: 1fr; } }
+
+    .content-box { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 22px; }
+    .breadcrumb { font-size: 13px; color: #64748b; margin-bottom: 10px; }
+    .breadcrumb a { color: #0b3c7d; text-decoration: none; }
+    h1 { font-size: 23px; color: #111; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #555; margin-bottom: 18px; }
+
+    /* Upload Area */
+    .upload-area { border: 2px dashed #93b0d6; background: #f8fbff; border-radius: 8px; padding: 32px 16px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .upload-area:hover, .upload-area.dragover { border-color: #0b3c7d; background: #eef5ff; }
+    .upload-btn { display: inline-block; background: #0b3c7d; color: #fff; padding: 11px 24px; border-radius: 6px; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .upload-hint { font-size: 13px; color: #64748b; }
+    #fileInput { display: none; }
+
+    /* Workspace */
+    .workspace { display: none; margin-top: 20px; }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+    .tab-btn { padding: 8px 16px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 5px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: #0b3c7d; color: #fff; border-color: #0b3c7d; }
+
+    .control-card { background: #f8fafd; border: 1px solid #dce3ec; border-radius: 7px; padding: 14px 16px; margin-bottom: 16px; }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .pill-row span.lbl { font-size: 13px; font-weight: 700; color: #0b3c7d; margin-right: 4px; }
+    .pill { padding: 5px 12px; font-size: 12.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 20px; cursor: pointer; color: #334155; font-weight: 600; }
+    .pill:hover, .pill.active { background: #0b3c7d; color: #fff; border-color: #0b3c7d; }
+
+    .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+    .action-row select { padding: 7px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 13.5px; background: #fff; }
+    .action-btn { background: #0b3c7d; color: #fff; border: none; padding: 9px 20px; border-radius: 5px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .action-btn:hover { background: #082d5e; }
+    .helper-tip { font-size: 12.5px; color: #475569; margin-top: 8px; }
+
+    /* Editor & Preview Grid */
+    .crop-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
+    @media (max-width: 780px) { .crop-grid { grid-template-columns: 1fr; } }
+
+    .canvas-box, .preview-box { border: 1px solid #dce3ec; border-radius: 7px; padding: 12px; background: #fff; text-align: center; }
+    .canvas-box h4, .preview-box h4 { font-size: 14px; color: #475569; margin-bottom: 8px; }
+    .canvas-stage { background: #1e293b; border-radius: 6px; padding: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+    #editorCanvas { max-width: 100%; max-height: 430px; cursor: crosshair; display: block; }
+
+    .preview-stage { background: #e2e8f0; border-radius: 6px; padding: 14px; min-height: 260px; display: flex; align-items: center; justify-content: center; }
+    .preview-stage img { max-width: 100%; max-height: 360px; box-shadow: 0 4px 12px rgba(0,0,0,0.16); background: #fff; }
+    .meta-info { margin-top: 10px; font-size: 13px; color: #334155; font-weight: 500; }
+
+    .download-bar { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+    .download-btn { background: #15803d; color: #fff; text-decoration: none; padding: 11px 22px; border-radius: 6px; font-size: 14.5px; font-weight: 700; display: inline-block; }
+    .download-btn:hover { background: #166534; }
+    .reset-btn { background: #e2e8f0; color: #1e293b; border: none; padding: 11px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+
+    /* SEO & Guide Section */
+    .seo-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e5ebf2; font-size: 14px; color: #334155; }
+    .seo-section h2 { font-size: 17px; color: #111; margin: 14px 0 8px; }
+    .seo-section ol { margin-left: 20px; margin-bottom: 12px; }
+    .seo-section li { margin-bottom: 6px; }
+    .faq-item { background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+    .faq-item strong { display: block; color: #0b3c7d; margin-bottom: 4px; }
+
+    /* Sidebar */
+    .sidebar-card { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .sidebar-card h3 { font-size: 15px; color: #0b3c7d; margin-bottom: 10px; border-bottom: 1px solid #e5ebf2; padding-bottom: 6px; }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li { margin-bottom: 7px; }
+    .sidebar-list a { text-decoration: none; color: #334155; font-size: 13.5px; display: block; padding: 5px 8px; border-radius: 4px; background: #f8fafd; }
+    .sidebar-list a:hover { background: #e8f0fe; color: #0b3c7d; font-weight: 600; }
+
+    /* Footer */
+    footer { background: #0b3c7d; color: #e2e8f0; margin-top: 36px; padding: 28px 16px 18px; }
+    .footer-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    footer h4 { color: #fff; font-size: 15px; margin-bottom: 10px; }
+    footer p, footer a { font-size: 13px; color: #cbd5e1; text-decoration: none; line-height: 1.7; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    footer ul { list-style: none; }
+    .copyright { max-width: 1240px; margin: 20px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); text-align: center; font-size: 12.5px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span>FIT</span> FastImgTools</a>
+    <nav>
+      <a href="compress.html">Compress Image</a>
+      <a href="resize.html">Resize Pixel</a>
+      <a href="passport.html">Passport Photo</a>
+      <a href="crop.html" class="active">Crop & Scan</a>
+      <a href="convert.html">Convert</a>
+      <a href="edit.html">Edit</a>
+      <a href="pdf.html">PDF Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="main-wrap">
+  <main class="content-box">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Crop & Perspective Scanner</div>
+    <h1 id="pageTitle">Crop Image & 4-Corner Perspective Document Scanner</h1>
+    <p class="subtitle">Crop photos in custom aspect ratios, circle shapes, or straighten tilted documents and ID cards directly in your browser.</p>
+
+    <!-- Upload Area -->
+    <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-btn">+ Select Photo or Document</div>
+      <p class="upload-hint">or drag & drop your JPG, PNG, or WebP image here (100% browser-based & private)</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" />
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace" id="workspace">
+      <div class="mode-tabs">
+        <button class="tab-btn active" id="tabNormal" onclick="switchCropMode('normal')">Normal & Ratio Crop</button>
+        <button class="tab-btn" id="tabPerspective" onclick="switchCropMode('perspective')">4-Corner Perspective Document Scan</button>
+      </div>
+
+      <!-- Normal Crop Controls -->
+      <div class="control-card" id="normalControls">
+        <div class="pill-row">
+          <span class="lbl">Aspect Ratio:</span>
+          <span class="pill active" onclick="setAspectRatio(0, false, this)">Freehand</span>
+          <span class="pill" onclick="setAspectRatio(1, false, this)">1:1 (Square)</span>
+          <span class="pill" onclick="setAspectRatio(3.5/4.5, false, this)">3.5:4.5 (Passport)</span>
+          <span class="pill" onclick="setAspectRatio(4/3, false, this)">4:3</span>
+          <span class="pill" onclick="setAspectRatio(16/9, false, this)">16:9</span>
+          <span class="pill" onclick="setAspectRatio(1, true, this)">Circle Crop</span>
+        </div>
+        <div class="action-row">
+          <select id="normalFormat" onchange="applyCrop()">
+            <option value="image/jpeg">JPG / JPEG</option>
+            <option value="image/png">PNG (Required for Circle Transparency)</option>
+          </select>
+          <button type="button" class="action-btn" onclick="applyCrop()">Crop Image Now</button>
+          <button type="button" class="reset-btn" style="padding:8px 14px;" onclick="resetSelection()">Reset Box</button>
+        </div>
+        <p class="helper-tip">Tip: Drag inside the box to move it, or drag any of the 8 white handles to adjust the crop area.</p>
+      </div>
+
+      <!-- Perspective Scanner Controls -->
+      <div class="control-card" id="perspControls" style="display:none;">
+        <div class="pill-row">
+          <span class="lbl">Scan Filter:</span>
+          <span class="pill active" onclick="setScanFilter('none', this)">Original Color</span>
+          <span class="pill" onclick="setScanFilter('contrast', this)">Crisp Document</span>
+          <span class="pill" onclick="setScanFilter('bw', this)">B&W Scan</span>
+        </div>
+        <div class="action-row">
+          <select id="perspFormat" onchange="applyCrop()">
+            <option value="image/jpeg">JPG / JPEG</option>
+            <option value="image/png">PNG</option>
+          </select>
+          <button type="button" class="action-btn" onclick="applyCrop()">Straighten & Scan Document</button>
+          <button type="button" class="reset-btn" style="padding:8px 14px;" onclick="resetSelection()">Reset 4 Corners</button>
+        </div>
+        <p class="helper-tip">Tip: Drag the 4 blue corner circles (TL, TR, BR, BL) to the exact 4 corners of your tilted document or ID card.</p>
+      </div>
+
+      <!-- Interactive Canvas + Output Preview -->
+      <div class="crop-grid">
+        <div class="canvas-box">
+          <h4 id="canvasHeading">Adjust Crop Area</h4>
+          <div class="canvas-stage">
+            <canvas id="editorCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="preview-box">
+          <h4>Cropped / Scanned Result</h4>
+          <div class="preview-stage">
+            <img id="resultPreview" alt="Cropped output" />
+          </div>
+          <div class="meta-info" id="resultMeta">-</div>
+
+          <div class="download-bar">
+            <a id="downloadLink" class="download-btn" download="fastimgtools-cropped.jpg">Download Result</a>
+            <button type="button" class="reset-btn" onclick="document.getElementById('fileInput').click()">New Image</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Guide & FAQs -->
+    <div class="seo-section">
+      <h2>How to Straighten a Tilted Document or Crop Photos Online?</h2>
+      <ol>
+        <li>Click <strong>Select Photo or Document</strong> and upload your image.</li>
+        <li>For standard photos, stay on <strong>Normal & Ratio Crop</strong>, drag the handles to frame your subject (or pick <strong>1:1</strong>, <strong>3.5:4.5</strong>, or <strong>Circle Crop</strong>), and click <strong>Crop Image Now</strong>.</li>
+        <li>For tilted bills, certificates, or ID cards, switch to <strong>4-Corner Perspective Document Scan</strong>, place the 4 corner handles on the edges of the paper, choose <strong>Crisp Document</strong> or <strong>B&W Scan</strong>, and download your flat scanned image.</li>
+      </ol>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <strong>What is 4-Corner Perspective Crop?</strong>
+        When you take a photo of a document from an angle with your phone camera, the rectangle looks tilted (trapezoid). Perspective crop uses 2D projective transformation to warp those 4 corners back into a flat, straight rectangle just like a flatbed scanner.
+      </div>
+      <div class="faq-item">
+        <strong>How do I save a circular profile picture with a transparent background?</strong>
+        Click the <strong>Circle Crop</strong> preset button — the tool automatically switches output format to <strong>PNG</strong> so the corners outside the circle stay transparent.
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="sidebar-card">
+      <h3>Crop & Scan Shortcuts</h3>
+      <ul class="sidebar-list">
+        <li><a href="crop.html">Normal & Aspect Ratio Crop</a></li>
+        <li><a href="crop.html?mode=perspective">4-Corner Document Scanner</a></li>
+        <li><a href="passport.html">Passport Photo Maker (3.5×4.5 cm)</a></li>
+        <li><a href="compress.html?kb=100">Compress Scanned Doc to 100KB</a></li>
+        <li><a href="pdf.html">Convert Scanned Images to PDF</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>More Image Tools</h3>
+      <ul class="sidebar-list">
+        <li><a href="compress.html">Exact KB Image Compressor</a></li>
+        <li><a href="resize.html">Resize Image (Pixel & CM)</a></li>
+        <li><a href="edit.html">Rotate, Flip & Watermark</a></li>
+        <li><a href="convert.html">JPG, PNG & WebP Converter</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>FastImgTools</h4>
+      <p>Free, fast, and private online image tools. All processing happens locally inside your browser without uploading files to any server.</p>
+    </div>
+    <div>
+      <h4>Top Tools</h4>
+      <ul>
+        <li><a href="compress.html">Image Compressor</a></li>
+        <li><a href="resize.html">Image Resizer</a></li>
+        <li><a href="passport.html">Passport Photo Maker</a></li>
+        <li><a href="pdf.html">Image to PDF</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Exam Presets</h4>
+      <ul>
+        <li><a href="resize.html?preset=ssc">SSC Photo & Signature</a></li>
+        <li><a href="resize.html?preset=upsc">UPSC Photo Resize</a></li>
+        <li><a href="resize.html?preset=pan">PAN Card Resize</a></li>
+        <li><a href="compress.html?kb=20">20KB Signature Maker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 FastImgTools.in — All Rights Reserved.</div>
+</footer>
+
+<script>
+  let loadedImg = null;
+  let origFile = null;
+  let origUrl = null;
+  let outUrl = null;
+
+  let cropMode = 'normal'; // 'normal' or 'perspective'
+  let lockedAspect = 0;    // 0 = freehand
+  let isCircleCrop = false;
+  let scanFilter = 'none'; // 'none', 'contrast', 'bw'
+
+  const canvas = document.getElementById('editorCanvas');
+  const ctx = canvas.getContext('2d');
+  let displayScale = 1;
+
+  // Normal crop rect in original image coordinates
+  let rect = { x: 0, y: 0, w: 100, h: 100 };
+  // Perspective 4 corners [TL, TR, BR, BL] in original image coordinates
+  let quad = [];
+
+  let activeHandle = null;
+  let dragStart = { x: 0, y: 0 };
+  let rectStart = null;
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'perspective') {
+      document.getElementById('pageTitle').textContent = '4-Corner Perspective Document Scanner Online';
+      document.title = '4-Corner Perspective Document Scanner Online | FastImgTools';
+      switchCropMode('perspective');
+    }
+  });
+
+  function switchCropMode(mode) {
+    cropMode = mode;
+    document.getElementById('tabNormal').classList.toggle('active', mode === 'normal');
+    document.getElementById('tabPerspective').classList.toggle('active', mode === 'perspective');
+    document.getElementById('normalControls').style.display = mode === 'normal' ? 'block' : 'none';
+    document.getElementById('perspControls').style.display = mode === 'perspective' ? 'block' : 'none';
+    document.getElementById('canvasHeading').textContent = mode === 'perspective'
+      ? 'Drag 4 Corners to Document Edges'
+      : 'Drag Box or Handles to Crop';
+
+    if (loadedImg) {
+      drawEditor();
+      applyCrop();
+    }
+  }
+
+  function setAspectRatio(ratio, circle, el) {
+    lockedAspect = ratio;
+    isCircleCrop = circle;
+    document.querySelectorAll('#normalControls .pill').forEach(p => p.classList.remove('active'));
+    if (el) el.classList.add('active');
+
+    if (circle) {
+      document.getElementById('normalFormat').value = 'image/png';
+    }
+
+    if (loadedImg && ratio > 0) {
+      const cx = rect.x + rect.w / 2;
+      const cy = rect.y + rect.h / 2;
+      let newW = rect.w;
+      let newH = newW / ratio;
+      if (newH > loadedImg.naturalHeight * 0.9) {
+        newH = loadedImg.naturalHeight * 0.8;
+        newW = newH * ratio;
+      }
+      if (newW > loadedImg.naturalWidth * 0.9) {
+        newW = loadedImg.naturalWidth * 0.8;
+        newH = newW / ratio;
+      }
+      rect.w = newW;
+      rect.h = newH;
+      rect.x = Math.max(0, Math.min(loadedImg.naturalWidth - newW, cx - newW / 2));
+      rect.y = Math.max(0, Math.min(loadedImg.naturalHeight - newH, cy - newH / 2));
+    }
+    if (loadedImg) {
+      drawEditor();
+      applyCrop();
+    }
+  }
+
+  function setScanFilter(filter, el) {
+    scanFilter = filter;
+    document.querySelectorAll('#perspControls .pill').forEach(p => p.classList.remove('active'));
+    if (el) el.classList.add('active');
+    if (loadedImg) applyCrop();
+  }
+
+  // Drag & Drop
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    const kb = bytes / 1024;
+    return kb < 1024 ? kb.toFixed(1) + ' KB' : (kb / 1024).toFixed(2) + ' MB';
+  }
+
+  function handleFile(file) {
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image file (JPG, PNG, or WebP).');
+      return;
+    }
+    origFile = file;
+    if (origUrl) URL.revokeObjectURL(origUrl);
+    origUrl = URL.createObjectURL(file);
+
+    const img = new Image();
+    img.onload = () => {
+      loadedImg = img;
+      setupCanvasSize();
+      resetSelection();
+      document.getElementById('workspace').style.display = 'block';
+    };
+    img.src = origUrl;
+  }
+
+  function setupCanvasSize() {
+    const maxW = 560;
+    const maxH = 420;
+    displayScale = Math.min(maxW / loadedImg.naturalWidth, maxH / loadedImg.naturalHeight, 1);
+    canvas.width = Math.round(loadedImg.naturalWidth * displayScale);
+    canvas.height = Math.round(loadedImg.naturalHeight * displayScale);
+  }
+
+  function resetSelection() {
+    if (!loadedImg) return;
+    const W = loadedImg.naturalWidth;
+    const H = loadedImg.naturalHeight;
+
+    // Default normal crop: 80% centered
+    let rw = W * 0.8;
+    let rh = H * 0.8;
+    if (lockedAspect > 0) {
+      rh = rw / lockedAspect;
+      if (rh > H * 0.85) {
+        rh = H * 0.8;
+        rw = rh * lockedAspect;
+      }
+    }
+    rect = { x: (W - rw) / 2, y: (H - rh) / 2, w: rw, h: rh };
+
+    // Default perspective quad: 12% inset
+    const mx = W * 0.12;
+    const my = H * 0.12;
+    quad = [
+      { x: mx, y: my },
+      { x: W - mx, y: my },
+      { x: W - mx, y: H - my },
+      { x: mx, y: H - my }
+    ];
+
+    drawEditor();
+    applyCrop();
+  }
+
+  function drawEditor() {
+    if (!loadedImg) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(loadedImg, 0, 0, canvas.width, canvas.height);
+
+    // Dimmed overlay
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    if (cropMode === 'normal') {
+      const sx = rect.x * displayScale;
+      const sy = rect.y * displayScale;
+      const sw = rect.w * displayScale;
+      const sh = rect.h * displayScale;
+
+      // Clear crop area
+      ctx.save();
+      ctx.beginPath();
+      if (isCircleCrop) {
+        ctx.arc(sx + sw / 2, sy + sh / 2, Math.min(sw, sh) / 2, 0, Math.PI * 2);
+      } else {
+        ctx.rect(sx, sy, sw, sh);
+      }
+      ctx.clip();
+      ctx.drawImage(loadedImg, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+
+      // Border & Rule of Thirds
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(sx, sy, sw, sh);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(sx + sw / 3, sy); ctx.lineTo(sx + sw / 3, sy + sh);
+      ctx.moveTo(sx + (2 * sw) / 3, sy); ctx.lineTo(sx + (2 * sw) / 3, sy + sh);
+      ctx.moveTo(sx, sy + sh / 3); ctx.lineTo(sx + sw, sy + sh / 3);
+      ctx.moveTo(sx, sy + (2 * sh) / 3); ctx.lineTo(sx + sw, sy + (2 * sh) / 3);
+      ctx.stroke();
+
+      // 8 Handles
+      const pts = getNormalHandles(sx, sy, sw, sh);
+      pts.forEach(p => {
+        ctx.fillStyle = '#0b3c7d';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+    } else {
+      // Perspective Quad
+      const sPts = quad.map(p => ({ x: p.x * displayScale, y: p.y * displayScale }));
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(sPts[0].x, sPts[0].y);
+      ctx.lineTo(sPts[1].x, sPts[1].y);
+      ctx.lineTo(sPts[2].x, sPts[2].y);
+      ctx.lineTo(sPts[3].x, sPts[3].y);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(loadedImg, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+
+      // Quad edges
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(sPts[0].x, sPts[0].y);
+      ctx.lineTo(sPts[1].x, sPts[1].y);
+      ctx.lineTo(sPts[2].x, sPts[2].y);
+      ctx.lineTo(sPts[3].x, sPts[3].y);
+      ctx.closePath();
+      ctx.stroke();
+
+      // 4 Corner Handles
+      const labels = ['TL', 'TR', 'BR', 'BL'];
+      sPts.forEach((p, idx) => {
+        ctx.fillStyle = '#0b3c7d';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(labels[idx], p.x, p.y);
+      });
+    }
+  }
+
+  function getNormalHandles(sx, sy, sw, sh) {
+    return [
+      { id: 'nw', x: sx, y: sy },
+      { id: 'n',  x: sx + sw / 2, y: sy },
+      { id: 'ne', x: sx + sw, y: sy },
+      { id: 'e',  x: sx + sw, y: sy + sh / 2 },
+      { id: 'se', x: sx + sw, y: sy + sh },
+      { id: 's',  x: sx + sw / 2, y: sy + sh },
+      { id: 'sw', x: sx, y: sy + sh },
+      { id: 'w',  x: sx, y: sy + sh / 2 }
+    ];
+  }
+
+  function getPointerPos(e) {
+    const bounds = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - bounds.left) * (canvas.width / bounds.width),
+      y: (clientY - bounds.top) * (canvas.height / bounds.height)
+    };
+  }
+
+  function onPointerDown(e) {
+    if (!loadedImg) return;
+    const pos = getPointerPos(e);
+    dragStart = { x: pos.x / displayScale, y: pos.y / displayScale };
+
+    if (cropMode === 'normal') {
+      const sx = rect.x * displayScale;
+      const sy = rect.y * displayScale;
+      const sw = rect.w * displayScale;
+      const sh = rect.h * displayScale;
+      const handles = getNormalHandles(sx, sy, sw, sh);
+
+      for (const h of handles) {
+        if (Math.hypot(pos.x - h.x, pos.y - h.y) <= 14) {
+          activeHandle = h.id;
+          rectStart = { ...rect };
+          return;
+        }
+      }
+      if (pos.x >= sx && pos.x <= sx + sw && pos.y >= sy && pos.y <= sy + sh) {
+        activeHandle = 'move';
+        rectStart = { ...rect };
+      }
+    } else {
+      for (let i = 0; i < 4; i++) {
+        const px = quad[i].x * displayScale;
+        const py = quad[i].y * displayScale;
+        if (Math.hypot(pos.x - px, pos.y - py) <= 18) {
+          activeHandle = i;
+          return;
+        }
+      }
+    }
+  }
+
+  function onPointerMove(e) {
+    if (activeHandle === null || !loadedImg) return;
+    e.preventDefault();
+    const pos = getPointerPos(e);
+    const ix = Math.max(0, Math.min(loadedImg.naturalWidth, pos.x / displayScale));
+    const iy = Math.max(0, Math.min(loadedImg.naturalHeight, pos.y / displayScale));
+    const W = loadedImg.naturalWidth;
+    const H = loadedImg.naturalHeight;
+
+    if (cropMode === 'normal') {
+      const dx = ix - dragStart.x;
+      const dy = iy - dragStart.y;
+      const minSize = 30;
+
+      if (activeHandle === 'move') {
+        rect.x = Math.max(0, Math.min(W - rectStart.w, rectStart.x + dx));
+        rect.y = Math.max(0, Math.min(H - rectStart.h, rectStart.y + dy));
+      } else {
+        let nx = rectStart.x, ny = rectStart.y, nw = rectStart.w, nh = rectStart.h;
+        if (activeHandle.includes('e')) nw = Math.max(minSize, Math.min(W - nx, rectStart.w + dx));
+        if (activeHandle.includes('s')) nh = Math.max(minSize, Math.min(H - ny, rectStart.h + dy));
+        if (activeHandle.includes('w')) {
+          const maxShift = rectStart.w - minSize;
+          const shift = Math.max(-rectStart.x, Math.min(maxShift, dx));
+          nx = rectStart.x + shift;
+          nw = rectStart.w - shift;
+        }
+        if (activeHandle.includes('n')) {
+          const maxShift = rectStart.h - minSize;
+          const shift = Math.max(-rectStart.y, Math.min(maxShift, dy));
+          ny = rectStart.y + shift;
+          nh = rectStart.h - shift;
+        }
+
+        if (lockedAspect > 0) {
+          nh = nw / lockedAspect;
+          if (ny + nh > H) {
+            nh = H - ny;
+            nw = nh * lockedAspect;
+          }
+        }
+        rect = { x: nx, y: ny, w: nw, h: nh };
+      }
+      drawEditor();
+    } else {
+      quad[activeHandle] = { x: ix, y: iy };
+      drawEditor();
+    }
+  }
+
+  function onPointerUp() {
+    if (activeHandle !== null) {
+      activeHandle = null;
+      applyCrop();
+    }
+  }
+
+  canvas.addEventListener('mousedown', onPointerDown);
+  window.addEventListener('mousemove', onPointerMove);
+  window.addEventListener('mouseup', onPointerUp);
+
+  canvas.addEventListener('touchstart', onPointerDown, { passive: false });
+  window.addEventListener('touchmove', onPointerMove, { passive: false });
+  window.addEventListener('touchend', onPointerUp);
+
+  function buildPerspectiveCanvas() {
+    const [p0, p1, p2, p3] = quad;
+    const topW = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+    const botW = Math.hypot(p2.x - p3.x, p2.y - p3.y);
+    const leftH = Math.hypot(p3.x - p0.x, p3.y - p0.y);
+    const rightH = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+
+    let outW = Math.max(20, Math.round(Math.max(topW, botW)));
+    let outH = Math.max(20, Math.round(Math.max(leftH, rightH)));
+
+    // Cap max dimension at 2200px for instant browser speed
+    const maxDim = 2200;
+    if (outW > maxDim || outH > maxDim) {
+      const s = maxDim / Math.max(outW, outH);
+      outW = Math.round(outW * s);
+      outH = Math.round(outH * s);
+    }
+
+    const srcW = loadedImg.naturalWidth;
+    const srcH = loadedImg.naturalHeight;
+    const srcCanvas = document.createElement('canvas');
+    srcCanvas.width = srcW;
+    srcCanvas.height = srcH;
+    const sCtx = srcCanvas.getContext('2d');
+    sCtx.drawImage(loadedImg, 0, 0);
+    const srcData = sCtx.getImageData(0, 0, srcW, srcH).data;
+
+    const dstCanvas = document.createElement('canvas');
+    dstCanvas.width = outW;
+    dstCanvas.height = outH;
+    const dCtx = dstCanvas.getContext('2d');
+    const dstImgData = dCtx.createImageData(outW, outH);
+    const dstData = dstImgData.data;
+
+    // 2D Projective Homography: Unit square (0,0)-(1,1) -> Quad [p0, p1, p2, p3]
+    const dx1 = p1.x - p2.x, dy1 = p1.y - p2.y;
+    const dx2 = p3.x - p2.x, dy2 = p3.y - p2.y;
+    const sx = p0.x - p1.x + p2.x - p3.x;
+    const sy = p0.y - p1.y + p2.y - p3.y;
+    const den = dx1 * dy2 - dx2 * dy1;
+
+    let g = 0, h = 0;
+    if (Math.abs(den) > 1e-6) {
+      g = (sx * dy2 - sy * dx2) / den;
+      h = (dx1 * sy - dy1 * sx) / den;
+    }
+    const a = p1.x - p0.x + g * p1.x;
+    const b = p3.x - p0.x + h * p3.x;
+    const c = p0.x;
+    const d = p1.y - p0.y + g * p1.y;
+    const e = p3.y - p0.y + h * p3.y;
+    const f = p0.y;
+
+    for (let y = 0; y < outH; y++) {
+      const v = y / (outH - 1 || 1);
+      for (let x = 0; x < outW; x++) {
+        const u = x / (outW - 1 || 1);
+        const w = g * u + h * v + 1;
+        const srcX = Math.min(srcW - 1, Math.max(0, Math.round((a * u + b * v + c) / w)));
+        const srcY = Math.min(srcH - 1, Math.max(0, Math.round((d * u + e * v + f) / w)));
+
+        const sIdx = (srcY * srcW + srcX) * 4;
+        const dIdx = (y * outW + x) * 4;
+
+        let r = srcData[sIdx];
+        let gr = srcData[sIdx + 1];
+        let bl = srcData[sIdx + 2];
+
+        if (scanFilter === 'contrast') {
+          r = Math.min(255, Math.max(0, (r - 128) * 1.35 + 142));
+          gr = Math.min(255, Math.max(0, (gr - 128) * 1.35 + 142));
+          bl = Math.min(255, Math.max(0, (bl - 128) * 1.35 + 142));
+        } else if (scanFilter === 'bw') {
+          const lum = 0.299 * r + 0.587 * gr + 0.114 * bl;
+          const bwVal = lum > 138 ? 255 : Math.max(0, lum * 0.45);
+          r = gr = bl = bwVal;
+        }
+
+        dstData[dIdx] = r;
+        dstData[dIdx + 1] = gr;
+        dstData[dIdx + 2] = bl;
+        dstData[dIdx + 3] = 255;
+      }
+    }
+
+    dCtx.putImageData(dstImgData, 0, 0);
+    return dstCanvas;
+  }
+
+  function applyCrop() {
+    if (!loadedImg) return;
+    let outCanvas;
+    let mime;
+
+    if (cropMode === 'normal') {
+      mime = document.getElementById('normalFormat').value;
+      const cw = Math.max(10, Math.round(rect.w));
+      const ch = Math.max(10, Math.round(rect.h));
+      outCanvas = document.createElement('canvas');
+      outCanvas.width = cw;
+      outCanvas.height = ch;
+      const oCtx = outCanvas.getContext('2d');
+
+      if (isCircleCrop) {
+        oCtx.beginPath();
+        oCtx.arc(cw / 2, ch / 2, Math.min(cw, ch) / 2, 0, Math.PI * 2);
+        oCtx.clip();
+      } else if (mime === 'image/jpeg') {
+        oCtx.fillStyle = '#ffffff';
+        oCtx.fillRect(0, 0, cw, ch);
+      }
+
+      oCtx.drawImage(loadedImg, rect.x, rect.y, rect.w, rect.h, 0, 0, cw, ch);
+    } else {
+      mime = document.getElementById('perspFormat').value;
+      outCanvas = buildPerspectiveCanvas();
+    }
+
+    outCanvas.toBlob(blob => {
+      if (outUrl) URL.revokeObjectURL(outUrl);
+      outUrl = URL.createObjectURL(blob);
+
+      const ext = mime === 'image/png' ? 'png' : 'jpg';
+      const baseName = origFile.name.replace(/\.[^/.]+$/, '');
+      const dlLink = document.getElementById('downloadLink');
+      dlLink.href = outUrl;
+      dlLink.download = cropMode === 'perspective'
+        ? `${baseName}-scanned.${ext}`
+        : `${baseName}-cropped.${ext}`;
+
+      document.getElementById('resultPreview').src = outUrl;
+      document.getElementById('resultMeta').textContent = `${outCanvas.width} × ${outCanvas.height} px | File Size: ${formatBytes(blob.size)}`;
+    }, mime, 0.94);
+  }
+</script>
+
+</body>
+</html>
