@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Editor Online - Rotate, Flip, B&W Scan, Border & Watermark | FastImgTools</title>
+  <meta name="description" content="Free online image editor to rotate, flip, enhance B&W documents, grayscale, circle crop, round corners, add white border, blur, pixelate, and add text watermark in your browser." />
+  <link rel="canonical" href="https://fastimgtools.in/edit.html" />
+  <meta property="og:site_name" content="FastImgTools" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: #f4f6f9; color: #222; line-height: 1.5; }
+
+    /* Navbar */
+    header { background: #0b3c7d; color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1240px; margin: auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo span { background: #fff; color: #0b3c7d; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 16px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a { color: #e6eef8; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover, nav a.active { color: #fff; text-decoration: underline; }
+
+    /* Main Layout */
+    .main-wrap { max-width: 1240px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 290px; gap: 22px; }
+    @media (max-width: 920px) { .main-wrap { grid-template-columns: 1fr; } }
+
+    .content-box { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 22px; }
+    .breadcrumb { font-size: 13px; color: #64748b; margin-bottom: 10px; }
+    .breadcrumb a { color: #0b3c7d; text-decoration: none; }
+    h1 { font-size: 23px; color: #111; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #555; margin-bottom: 18px; }
+
+    /* Upload Area */
+    .upload-area { border: 2px dashed #93b0d6; background: #f8fbff; border-radius: 8px; padding: 32px 16px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .upload-area:hover, .upload-area.dragover { border-color: #0b3c7d; background: #eef5ff; }
+    .upload-btn { display: inline-block; background: #0b3c7d; color: #fff; padding: 11px 24px; border-radius: 6px; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .upload-hint { font-size: 13px; color: #64748b; }
+    #fileInput { display: none; }
+
+    /* Workspace */
+    .workspace { display: none; margin-top: 20px; }
+    .editor-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: start; }
+    @media (max-width: 780px) { .editor-grid { grid-template-columns: 1fr; } }
+
+    .control-card { background: #f8fafd; border: 1px solid #dce3ec; border-radius: 7px; padding: 15px; }
+    .tool-section { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+    .tool-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .section-title { font-size: 13.5px; font-weight: 700; color: #0b3c7d; margin-bottom: 8px; display: block; }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .mini-btn { padding: 6px 11px; font-size: 12.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; cursor: pointer; color: #1e293b; font-weight: 600; }
+    .mini-btn:hover, .mini-btn.active { background: #0b3c7d; color: #fff; border-color: #0b3c7d; }
+
+    .slider-row { margin-bottom: 8px; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 2px; }
+    .slider-row input[type="range"] { width: 100%; accent-color: #0b3c7d; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+    .field-group label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 3px; }
+    .field-group input[type="text"], .field-group select, .field-group input[type="color"] {
+      width: 100%; padding: 7px 9px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 13.5px; background: #fff;
+    }
+    .field-group input[type="color"] { height: 35px; padding: 2px 4px; cursor: pointer; }
+
+    /* Preview Panel */
+    .preview-card { border: 1px solid #dce3ec; border-radius: 7px; padding: 14px; background: #fff; text-align: center; position: sticky; top: 72px; }
+    .preview-card h4 { font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .preview-stage {
+      background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 14px;
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .preview-stage img { max-width: 100%; max-height: 360px; box-shadow: 0 4px 12px rgba(0,0,0,0.16); }
+    .meta-info { margin-top: 10px; font-size: 13px; color: #334155; font-weight: 500; }
+
+    .format-row { margin-top: 12px; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 13px; }
+    .format-row select { padding: 6px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 13px; }
+
+    .download-bar { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+    .download-btn { background: #15803d; color: #fff; text-decoration: none; padding: 11px 22px; border-radius: 6px; font-size: 14.5px; font-weight: 700; display: inline-block; }
+    .download-btn:hover { background: #166534; }
+    .reset-btn { background: #e2e8f0; color: #1e293b; border: none; padding: 11px 15px; border-radius: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .reset-btn:hover { background: #cbd5e1; }
+
+    /* SEO & Guide Section */
+    .seo-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e5ebf2; font-size: 14px; color: #334155; }
+    .seo-section h2 { font-size: 17px; color: #111; margin: 14px 0 8px; }
+    .seo-section ol { margin-left: 20px; margin-bottom: 12px; }
+    .seo-section li { margin-bottom: 6px; }
+    .faq-item { background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+    .faq-item strong { display: block; color: #0b3c7d; margin-bottom: 4px; }
+
+    /* Sidebar */
+    .sidebar-card { background: #fff; border: 1px solid #dce3ec; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .sidebar-card h3 { font-size: 15px; color: #0b3c7d; margin-bottom: 10px; border-bottom: 1px solid #e5ebf2; padding-bottom: 6px; }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li { margin-bottom: 7px; }
+    .sidebar-list a { text-decoration: none; color: #334155; font-size: 13.5px; display: block; padding: 5px 8px; border-radius: 4px; background: #f8fafd; }
+    .sidebar-list a:hover { background: #e8f0fe; color: #0b3c7d; font-weight: 600; }
+
+    /* Footer */
+    footer { background: #0b3c7d; color: #e2e8f0; margin-top: 36px; padding: 28px 16px 18px; }
+    .footer-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    footer h4 { color: #fff; font-size: 15px; margin-bottom: 10px; }
+    footer p, footer a { font-size: 13px; color: #cbd5e1; text-decoration: none; line-height: 1.7; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    footer ul { list-style: none; }
+    .copyright { max-width: 1240px; margin: 20px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); text-align: center; font-size: 12.5px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span>FIT</span> FastImgTools</a>
+    <nav>
+      <a href="compress.html">Compress Image</a>
+      <a href="resize.html">Resize Pixel</a>
+      <a href="passport.html">Passport Photo</a>
+      <a href="crop.html">Crop & Scan</a>
+      <a href="convert.html">Convert</a>
+      <a href="edit.html" class="active">Edit</a>
+      <a href="pdf.html">PDF Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="main-wrap">
+  <main class="content-box">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Online Photo Editor</div>
+    <h1 id="pageTitle">Online Photo Editor & Document Enhancer</h1>
+    <p class="subtitle">Rotate, flip, convert documents to crisp Black & White, add white borders, round corners, circle crop, blur, or add custom text watermark.</p>
+
+    <!-- Upload Area -->
+    <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-btn">+ Select Image to Edit</div>
+      <p class="upload-hint">or drag & drop your JPG, PNG, or WebP photo here (100% browser-based & private)</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" />
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace" id="workspace">
+      <div class="editor-grid">
+        <!-- Controls -->
+        <div class="control-card">
+          <!-- 1. Rotate & Flip -->
+          <div class="tool-section" id="secTransform">
+            <span class="section-title">1. Rotate & Flip</span>
+            <div class="btn-group">
+              <button type="button" class="mini-btn" onclick="rotateBy(-90)">Rotate Left (-90°)</button>
+              <button type="button" class="mini-btn" onclick="rotateBy(90)">Rotate Right (+90°)</button>
+              <button type="button" class="mini-btn" onclick="flipAxis('h')">Flip Horizontal</button>
+              <button type="button" class="mini-btn" onclick="flipAxis('v')">Flip Vertical</button>
+            </div>
+            <div class="slider-row">
+              <label><span>Rotation Angle</span><span id="angleVal">0°</span></label>
+              <input type="range" id="angleSlider" min="-180" max="180" value="0" oninput="document.getElementById('angleVal').textContent=this.value+'°'; renderEdited();" />
+            </div>
+          </div>
+
+          <!-- 2. Filters & Document Effects -->
+          <div class="tool-section" id="secEffects">
+            <span class="section-title">2. Document & Color Filters</span>
+            <div class="btn-group" id="filterPills">
+              <button type="button" class="mini-btn active" data-filter="none" onclick="setFilter('none', this)">Original</button>
+              <button type="button" class="mini-btn" data-filter="bw" onclick="setFilter('bw', this)">B&W Document Scan</button>
+              <button type="button" class="mini-btn" data-filter="grayscale" onclick="setFilter('grayscale', this)">Grayscale</button>
+              <button type="button" class="mini-btn" data-filter="blur" onclick="setFilter('blur', this)">Blur</button>
+              <button type="button" class="mini-btn" data-filter="pixelate" onclick="setFilter('pixelate', this)">Pixelate</button>
+            </div>
+            <div class="grid-2">
+              <div class="slider-row">
+                <label><span>Brightness</span><span id="brightVal">100%</span></label>
+                <input type="range" id="brightSlider" min="50" max="160" value="100" oninput="document.getElementById('brightVal').textContent=this.value+'%'; renderEdited();" />
+              </div>
+              <div class="slider-row">
+                <label><span>Contrast</span><span id="contrastVal">100%</span></label>
+                <input type="range" id="contrastSlider" min="50" max="220" value="100" oninput="document.getElementById('contrastVal').textContent=this.value+'%'; renderEdited();" />
+              </div>
+            </div>
+            <div class="slider-row" id="effectStrengthRow" style="display:none;">
+              <label><span id="effectStrengthLabel">Effect Strength</span><span id="effectStrengthVal">6</span></label>
+              <input type="range" id="effectStrengthSlider" min="2" max="30" value="6" oninput="document.getElementById('effectStrengthVal').textContent=this.value; renderEdited();" />
+            </div>
+          </div>
+
+          <!-- 3. Shape & Border -->
+          <div class="tool-section" id="secBorder">
+            <span class="section-title">3. Shape & Border</span>
+            <div class="btn-group" id="shapePills">
+              <button type="button" class="mini-btn active" data-shape="rect" onclick="setShape('rect', this)">Rectangle</button>
+              <button type="button" class="mini-btn" data-shape="round" onclick="setShape('round', this)">Round Corners</button>
+              <button type="button" class="mini-btn" data-shape="circle" onclick="setShape('circle', this)">Circle Crop</button>
+            </div>
+            <div class="slider-row" id="radiusRow" style="display:none;">
+              <label><span>Corner Radius</span><span id="radiusVal">40 px</span></label>
+              <input type="range" id="radiusSlider" min="5" max="200" value="40" oninput="document.getElementById('radiusVal').textContent=this.value+' px'; renderEdited();" />
+            </div>
+            <div class="grid-2">
+              <div class="slider-row" style="margin-bottom:0;">
+                <label><span>Border Width</span><span id="borderVal">0 px</span></label>
+                <input type="range" id="borderSlider" min="0" max="80" value="0" oninput="document.getElementById('borderVal').textContent=this.value+' px'; renderEdited();" />
+              </div>
+              <div class="field-group">
+                <label for="borderColor">Border Color</label>
+                <input type="color" id="borderColor" value="#ffffff" oninput="renderEdited()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Add Text / Watermark -->
+          <div class="tool-section" id="secText">
+            <span class="section-title">4. Add Text / Watermark</span>
+            <div class="grid-2" style="margin-bottom:8px;">
+              <div class="field-group">
+                <label for="watermarkText">Watermark / Label Text</label>
+                <input type="text" id="watermarkText" placeholder="e.g. FastImgTools or Self Attested" oninput="renderEdited()" />
+              </div>
+              <div class="field-group">
+                <label for="textPosition">Text Position</label>
+                <select id="textPosition" onchange="renderEdited()">
+                  <option value="bottom-right" selected>Bottom Right</option>
+                  <option value="bottom-center">Bottom Center</option>
+                  <option value="top-left">Top Left</option>
+                  <option value="center">Center</option>
+                  <option value="diagonal">Diagonal Stamp</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="slider-row" style="margin-bottom:0;">
+                <label><span>Text Size</span><span id="textSizeVal">28 px</span></label>
+                <input type="range" id="textSizeSlider" min="12" max="90" value="28" oninput="document.getElementById('textSizeVal').textContent=this.value+' px'; renderEdited();" />
+              </div>
+              <div class="field-group">
+                <label for="textColor">Text Color</label>
+                <input type="color" id="textColor" value="#0b3c7d" oninput="renderEdited()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview-card">
+          <h4>Edited Image Preview</h4>
+          <div class="preview-stage">
+            <img id="editedPreview" alt="Edited preview" />
+          </div>
+          <div class="meta-info" id="editedMeta">-</div>
+
+          <div class="format-row">
+            <label for="formatSelect"><strong>Format:</strong></label>
+            <select id="formatSelect" onchange="renderEdited()">
+              <option value="image/jpeg">JPG / JPEG</option>
+              <option value="image/png">PNG (Transparent Corners)</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </div>
+
+          <div class="download-bar">
+            <a id="downloadLink" class="download-btn" download="fastimgtools-edited.jpg">Download Image</a>
+            <button type="button" class="reset-btn" onclick="resetEdits()">Reset Edits</button>
+            <button type="button" class="reset-btn" onclick="document.getElementById('fileInput').click()">New Photo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Guide & FAQs -->
+    <div class="seo-section">
+      <h2>How to Edit, Enhance & Watermark Photos Online?</h2>
+      <ol>
+        <li>Click <strong>Select Image to Edit</strong> and choose your photo or scanned document.</li>
+        <li>Use <strong>Rotate & Flip</strong> to fix sideways photos, or select <strong>B&W Document Scan</strong> to make handwritten notes and certificates clean and readable.</li>
+        <li>Add a <strong>White Border</strong>, apply <strong>Round Corners / Circle Crop</strong>, or type a <strong>Self-Attested / Watermark</strong> text label.</li>
+        <li>Select JPG or PNG format and click <strong>Download Image</strong>.</li>
+      </ol>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <strong>How do I make a scanned document clean Black & White before printing?</strong>
+        Upload your document photo, click the <strong>B&W Document Scan</strong> filter button, and optionally increase Contrast to 120%–140%. This removes gray shadows from paper backgrounds and sharpens dark text.
+      </div>
+      <div class="faq-item">
+        <strong>How do I add a "Self Attested" watermark on my ID card copy?</strong>
+        Scroll to <strong>Add Text / Watermark</strong>, type your text (for example, <em>Self Attested - 11/12/2026</em>), choose <strong>Diagonal Stamp</strong> or <strong>Bottom Right</strong>, and download the output image.
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="sidebar-card">
+      <h3>Quick Edit Tools</h3>
+      <ul class="sidebar-list">
+        <li><a href="edit.html?tool=rotate">Rotate Image Online</a></li>
+        <li><a href="edit.html?tool=flip">Flip / Mirror Image</a></li>
+        <li><a href="edit.html?tool=bw">B&W Document Enhancer</a></li>
+        <li><a href="edit.html?tool=grayscale">Grayscale Image Converter</a></li>
+        <li><a href="edit.html?tool=circle">Circle Crop Photo</a></li>
+        <li><a href="edit.html?tool=round">Round Corners Image</a></li>
+        <li><a href="edit.html?tool=border">Add White Border to Image</a></li>
+        <li><a href="edit.html?tool=text">Add Text / Watermark</a></li>
+        <li><a href="edit.html?tool=blur">Blur Image Online</a></li>
+        <li><a href="edit.html?tool=pixelate">Pixelate Image Online</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>More Image Tools</h3>
+      <ul class="sidebar-list">
+        <li><a href="compress.html">Exact KB Image Compressor</a></li>
+        <li><a href="resize.html">Resize Image (Pixel & CM)</a></li>
+        <li><a href="passport.html">Passport Photo Maker</a></li>
+        <li><a href="pdf.html">Images to PDF Converter</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>FastImgTools</h4>
+      <p>Free, fast, and private online image tools. All processing happens locally inside your browser without uploading files to any server.</p>
+    </div>
+    <div>
+      <h4>Top Tools</h4>
+      <ul>
+        <li><a href="compress.html">Image Compressor</a></li>
+        <li><a href="resize.html">Image Resizer</a></li>
+        <li><a href="passport.html">Passport Photo Maker</a></li>
+        <li><a href="pdf.html">Image to PDF</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Exam Presets</h4>
+      <ul>
+        <li><a href="resize.html?preset=ssc">SSC Photo & Signature</a></li>
+        <li><a href="resize.html?preset=upsc">UPSC Photo Resize</a></li>
+        <li><a href="resize.html?preset=pan">PAN Card Resize</a></li>
+        <li><a href="compress.html?kb=20">20KB Signature Maker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 FastImgTools.in — All Rights Reserved.</div>
+</footer>
+
+<script>
+  let loadedImg = null;
+  let origFile = null;
+  let origUrl = null;
+  let outUrl = null;
+
+  let flipH = 1;
+  let flipV = 1;
+  let activeFilter = 'none';
+  let activeShape = 'rect';
+
+  const TOOL_CONFIG = {
+    rotate:    { title: 'Rotate Image Online (90°, 180° & Custom Angle)' },
+    flip:      { title: 'Flip & Mirror Image Online (Horizontal & Vertical)' },
+    bw:        { title: 'B&W Document Enhancer Online', filter: 'bw' },
+    grayscale: { title: 'Convert Image to Grayscale Online', filter: 'grayscale' },
+    circle:    { title: 'Circle Crop Photo Online (Transparent PNG)', shape: 'circle' },
+    round:     { title: 'Round Corners Image Maker Online', shape: 'round' },
+    border:    { title: 'Add White Border to Image Online', border: 24 },
+    text:      { title: 'Add Text & Watermark on Photo Online', text: 'Sample Watermark' },
+    blur:      { title: 'Blur Image Online Free', filter: 'blur' },
+    pixelate:  { title: 'Pixelate Image Online Free', filter: 'pixelate' },
+    contrast:  { title: 'Adjust Image Brightness & Contrast Online', contrast: 130 }
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const tool = params.get('tool');
+    if (tool && TOOL_CONFIG[tool]) {
+      const cfg = TOOL_CONFIG[tool];
+      document.getElementById('pageTitle').textContent = cfg.title;
+      document.title = `${cfg.title} | FastImgTools`;
+
+      if (cfg.filter) {
+        const btn = document.querySelector(`#filterPills .mini-btn[data-filter="${cfg.filter}"]`);
+        setFilter(cfg.filter, btn);
+      }
+      if (cfg.shape) {
+        const btn = document.querySelector(`#shapePills .mini-btn[data-shape="${cfg.shape}"]`);
+        setShape(cfg.shape, btn);
+      }
+      if (cfg.border) {
+        document.getElementById('borderSlider').value = cfg.border;
+        document.getElementById('borderVal').textContent = cfg.border + ' px';
+      }
+      if (cfg.text) {
+        document.getElementById('watermarkText').value = cfg.text;
+      }
+      if (cfg.contrast) {
+        document.getElementById('contrastSlider').value = cfg.contrast;
+        document.getElementById('contrastVal').textContent = cfg.contrast + '%';
+      }
+    }
+  });
+
+  // Drag & Drop
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    const kb = bytes / 1024;
+    return kb < 1024 ? kb.toFixed(1) + ' KB' : (kb / 1024).toFixed(2) + ' MB';
+  }
+
+  function handleFile(file) {
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image file (JPG, PNG, or WebP).');
+      return;
+    }
+    origFile = file;
+    if (origUrl) URL.revokeObjectURL(origUrl);
+    origUrl = URL.createObjectURL(file);
+
+    const img = new Image();
+    img.onload = () => {
+      loadedImg = img;
+      document.getElementById('workspace').style.display = 'block';
+      renderEdited();
+    };
+    img.src = origUrl;
+  }
+
+  function rotateBy(deg) {
+    const slider = document.getElementById('angleSlider');
+    let next = parseInt(slider.value, 10) + deg;
+    if (next > 180) next -= 360;
+    if (next < -180) next += 360;
+    slider.value = next;
+    document.getElementById('angleVal').textContent = next + '°';
+    if (loadedImg) renderEdited();
+  }
+
+  function flipAxis(axis) {
+    if (axis === 'h') flipH *= -1;
+    if (axis === 'v') flipV *= -1;
+    if (loadedImg) renderEdited();
+  }
+
+  function setFilter(filter, el) {
+    activeFilter = filter;
+    document.querySelectorAll('#filterPills .mini-btn').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+
+    const strengthRow = document.getElementById('effectStrengthRow');
+    if (filter === 'blur' || filter === 'pixelate') {
+      strengthRow.style.display = 'block';
+      document.getElementById('effectStrengthLabel').textContent = filter === 'blur' ? 'Blur Radius' : 'Pixel Block Size';
+    } else {
+      strengthRow.style.display = 'none';
+    }
+    if (loadedImg) renderEdited();
+  }
+
+  function setShape(shape, el) {
+    activeShape = shape;
+    document.querySelectorAll('#shapePills .mini-btn').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+
+    document.getElementById('radiusRow').style.display = shape === 'round' ? 'block' : 'none';
+    if (shape === 'circle' || shape === 'round') {
+      document.getElementById('formatSelect').value = 'image/png';
+    }
+    if (loadedImg) renderEdited();
+  }
+
+  function resetEdits() {
+    flipH = 1;
+    flipV = 1;
+    document.getElementById('angleSlider').value = 0;
+    document.getElementById('angleVal').textContent = '0°';
+    document.getElementById('brightSlider').value = 100;
+    document.getElementById('brightVal').textContent = '100%';
+    document.getElementById('contrastSlider').value = 100;
+    document.getElementById('contrastVal').textContent = '100%';
+    document.getElementById('borderSlider').value = 0;
+    document.getElementById('borderVal').textContent = '0 px';
+    document.getElementById('watermarkText').value = '';
+    setFilter('none', document.querySelector('#filterPills .mini-btn[data-filter="none"]'));
+    setShape('rect', document.querySelector('#shapePills .mini-btn[data-shape="rect"]'));
+  }
+
+  function drawRoundedRectPath(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function renderEdited() {
+    if (!loadedImg) return;
+
+    const angleDeg = parseInt(document.getElementById('angleSlider').value, 10) || 0;
+    const rad = (angleDeg * Math.PI) / 180;
+    const iw = loadedImg.naturalWidth;
+    const ih = loadedImg.naturalHeight;
+
+    // 1. Rotated & Flipped intermediate canvas
+    const sin = Math.abs(Math.sin(rad));
+    const cos = Math.abs(Math.cos(rad));
+    const rotW = Math.max(1, Math.round(iw * cos + ih * sin));
+    const rotH = Math.max(1, Math.round(iw * sin + ih * cos));
+
+    const midCanvas = document.createElement('canvas');
+    midCanvas.width = rotW;
+    midCanvas.height = rotH;
+    const mCtx = midCanvas.getContext('2d');
+
+    const bright = document.getElementById('brightSlider').value;
+    const contrast = document.getElementById('contrastSlider').value;
+    const strength = parseInt(document.getElementById('effectStrengthSlider').value, 10) || 6;
+
+    let cssFilter = `brightness(${bright}%) contrast(${contrast}%)`;
+    if (activeFilter === 'grayscale') cssFilter += ' grayscale(100%)';
+    if (activeFilter === 'blur') cssFilter += ` blur(${strength}px)`;
+    mCtx.filter = cssFilter;
+
+    mCtx.save();
+    mCtx.translate(rotW / 2, rotH / 2);
+    mCtx.rotate(rad);
+    mCtx.scale(flipH, flipV);
+    mCtx.drawImage(loadedImg, -iw / 2, -ih / 2);
+    mCtx.restore();
+    mCtx.filter = 'none';
+
+    // Pixel-level effects: B&W Document Threshold or Pixelate
+    if (activeFilter === 'bw') {
+      const imgData = mCtx.getImageData(0, 0, rotW, rotH);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        const v = lum > 140 ? 255 : Math.max(0, lum * 0.4);
+        d[i] = d[i + 1] = d[i + 2] = v;
+      }
+      mCtx.putImageData(imgData, 0, 0);
+    } else if (activeFilter === 'pixelate') {
+      const block = Math.max(2, strength * 2);
+      const sw = Math.max(1, Math.floor(rotW / block));
+      const sh = Math.max(1, Math.floor(rotH / block));
+      const pCanvas = document.createElement('canvas');
+      pCanvas.width = sw;
+      pCanvas.height = sh;
+      pCanvas.getContext('2d').drawImage(midCanvas, 0, 0, sw, sh);
+
+      mCtx.clearRect(0, 0, rotW, rotH);
+      mCtx.imageSmoothingEnabled = false;
+      mCtx.drawImage(pCanvas, 0, 0, sw, sh, 0, 0, rotW, rotH);
+      mCtx.imageSmoothingEnabled = true;
+    }
+
+    // 2. Shape & Border output canvas
+    const borderPx = parseInt(document.getElementById('borderSlider').value, 10) || 0;
+    const borderColor = document.getElementById('borderColor').value;
+    const radiusPx = parseInt(document.getElementById('radiusSlider').value, 10) || 40;
+    const mime = document.getElementById('formatSelect').value;
+
+    let baseW = rotW;
+    let baseH = rotH;
+    let srcX = 0, srcY = 0, srcW = rotW, srcH = rotH;
+
+    if (activeShape === 'circle') {
+      const side = Math.min(rotW, rotH);
+      baseW = baseH = side;
+      srcX = (rotW - side) / 2;
+      srcY = (rotH - side) / 2;
+      srcW = srcH = side;
+    }
+
+    const outW = baseW + borderPx * 2;
+    const outH = baseH + borderPx * 2;
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = outW;
+    outCanvas.height = outH;
+    const oCtx = outCanvas.getContext('2d');
+
+    if (activeShape === 'circle') {
+      if (borderPx > 0) {
+        oCtx.fillStyle = borderColor;
+        oCtx.beginPath();
+        oCtx.arc(outW / 2, outH / 2, outW / 2, 0, Math.PI * 2);
+        oCtx.fill();
+      }
+      oCtx.save();
+      oCtx.beginPath();
+      oCtx.arc(outW / 2, outH / 2, baseW / 2, 0, Math.PI * 2);
+      oCtx.clip();
+      oCtx.drawImage(midCanvas, srcX, srcY, srcW, srcH, borderPx, borderPx, baseW, baseH);
+      oCtx.restore();
+    } else if (activeShape === 'round') {
+      if (borderPx > 0) {
+        oCtx.fillStyle = borderColor;
+        drawRoundedRectPath(oCtx, 0, 0, outW, outH, radiusPx + borderPx);
+        oCtx.fill();
+      }
+      oCtx.save();
+      drawRoundedRectPath(oCtx, borderPx, borderPx, baseW, baseH, radiusPx);
+      oCtx.clip();
+      oCtx.drawImage(midCanvas, 0, 0, rotW, rotH, borderPx, borderPx, baseW, baseH);
+      oCtx.restore();
+    } else {
+      if (borderPx > 0 || mime === 'image/jpeg') {
+        oCtx.fillStyle = borderPx > 0 ? borderColor : '#ffffff';
+        oCtx.fillRect(0, 0, outW, outH);
+      }
+      oCtx.drawImage(midCanvas, borderPx, borderPx);
+    }
+
+    // 3. Draw Watermark / Text if provided
+    const wmText = document.getElementById('watermarkText').value.trim();
+    if (wmText) {
+      const pos = document.getElementById('textPosition').value;
+      const fontSize = parseInt(document.getElementById('textSizeSlider').value, 10) || 28;
+      const textColor = document.getElementById('textColor').value;
+
+      oCtx.save();
+      oCtx.font = `bold ${fontSize}px Arial, sans-serif`;
+      oCtx.fillStyle = textColor;
+
+      if (pos === 'diagonal') {
+        oCtx.globalAlpha = 0.45;
+        oCtx.translate(outW / 2, outH / 2);
+        oCtx.rotate(-Math.PI / 6);
+        oCtx.textAlign = 'center';
+        oCtx.textBaseline = 'middle';
+        oCtx.fillText(wmText, 0, 0);
+      } else {
+        oCtx.globalAlpha = 0.9;
+        const pad = Math.max(16, borderPx + 14);
+        if (pos === 'bottom-right') {
+          oCtx.textAlign = 'right';
+          oCtx.textBaseline = 'bottom';
+          oCtx.fillText(wmText, outW - pad, outH - pad);
+        } else if (pos === 'bottom-center') {
+          oCtx.textAlign = 'center';
+          oCtx.textBaseline = 'bottom';
+          oCtx.fillText(wmText, outW / 2, outH - pad);
+        } else if (pos === 'top-left') {
+          oCtx.textAlign = 'left';
+          oCtx.textBaseline = 'top';
+          oCtx.fillText(wmText, pad, pad);
+        } else {
+          oCtx.textAlign = 'center';
+          oCtx.textBaseline = 'middle';
+          oCtx.fillText(wmText, outW / 2, outH / 2);
+        }
+      }
+      oCtx.restore();
+    }
+
+    outCanvas.toBlob(blob => {
+      if (outUrl) URL.revokeObjectURL(outUrl);
+      outUrl = URL.createObjectURL(blob);
+
+      const ext = mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
+      const baseName = origFile.name.replace(/\.[^/.]+$/, '');
+      const dlLink = document.getElementById('downloadLink');
+      dlLink.href = outUrl;
+      dlLink.download = `${baseName}-edited.${ext}`;
+
+      document.getElementById('editedPreview').src = outUrl;
+      document.getElementById('editedMeta').textContent = `${outW} × ${outH} px | File Size: ${formatBytes(blob.size)}`;
+    }, mime, 0.93);
+  }
+</script>
+
+</body>
+</html>
