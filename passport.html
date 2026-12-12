@@ -205,7 +205,14 @@
                 <input type="text" id="nameInput" placeholder="e.g. RAHUL SHARMA" oninput="renderOutput()" />
               </div>
               <div class="field-group" style="margin-bottom:0;">
-                <label for="dateInput">Date (DOB) <button type="button" class="today-btn" onclick="setTodayDate()">Today</button></label>
+               <label for="dateInput" style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
+  <select id="datePrefix" onchange="renderOutput()" style="font-size:12px; font-weight:700; color:#0b3c7d; border:1px solid #cbd5e1; border-radius:4px; padding:1px 4px; background:#fff; cursor:pointer; width:auto;">
+    <option value="DOP: " selected>Date (DOP)</option>
+    <option value="DOB: ">Date (DOB)</option>
+    <option value="">Only Date</option>
+  </select>
+  <button type="button" class="today-btn" onclick="setTodayDate()">Today</button>
+</label>
                 <input type="text" id="dateInput" placeholder="e.g. 11-12-2026" oninput="renderOutput()" />
               </div>
             </div>
@@ -501,7 +508,8 @@
         ctx.fillText(rawName, pw / 2, stripY + stripH * 0.33);
         const dateFont = Math.max(10, Math.round(fontSize * 0.88));
         ctx.font = `bold ${dateFont}px Arial, sans-serif`;
-        ctx.fillText(`DOP: ${rawDate}`, pw / 2, stripY + stripH * 0.73);
+      const dPrefix = document.getElementById('datePrefix') ? document.getElementById('datePrefix').value : 'DOP: ';
+ctx.fillText(`${dPrefix}${rawDate}`, pw / 2, stripY + stripH * 0.78);
       } else {
         ctx.fillText(rawName, pw / 2, stripY + stripH * 0.52);
       }
